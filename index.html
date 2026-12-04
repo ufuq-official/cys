@@ -1,0 +1,4101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Calculus 1 – المحاضرة الأولى | النسخة التفاعلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #0a0f1e;
+        --card: rgba(255,255,255,.055);
+        --card2: rgba(255,255,255,.085);
+        --ink: #eaf0ff;
+        --mut: #97a3c4;
+        --line: rgba(255,255,255,.13);
+        --a: #22d3b6;
+        --b: #ffb627;
+        --c: #8b5cf6;
+        --d: #f43f5e;
+        --ok: #22c55e;
+        --bad: #f43f5e;
+        --glow: 0 0 26px rgba(34,211,182,.35);
+        --sh: 0 12px 32px rgba(0,0,0,.35);
+      }
+
+      [data-theme=light] {
+        --bg: #f2f5fc;
+        --card: #ffffff;
+        --card2: #f3f6fc;
+        --ink: #141a33;
+        --mut: #5a6587;
+        --line: #d9e0ee;
+        --a: #0b9c86;
+        --b: #d98a00;
+        --c: #6d43e0;
+        --d: #e11d48;
+        --ok: #16a34a;
+        --bad: #e11d48;
+        --glow: 0 6px 18px rgba(13,159,137,.25);
+        --sh: 0 8px 24px rgba(20,30,60,.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-padding-top: 70px;
+      }
+
+      body {
+        margin: 0;
+        font-family: Tajawal,'Segoe UI',Tahoma,sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 17px;
+        line-height: 1.75;
+        min-height: 100vh;
+        background-image: radial-gradient(1100px 600px at 100% -10%,rgba(139,92,246,.20),transparent 60%),radial-gradient(900px 500px at -10% 15%,rgba(34,211,182,.15),transparent 60%);
+        background-attachment: fixed;
+        padding-bottom: env(safe-area-inset-bottom,0);
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+      }
+
+      .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: calc(env(safe-area-inset-top,0px) + 14px) 16px 20px;
+        text-align: center;
+      }
+
+      #bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: .55;
+        pointer-events: none;
+      }
+
+      .hero .in {
+        position: relative;
+        max-width: 900px;
+        margin: auto;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ibtn {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        font-size: 18px;
+        backdrop-filter: blur(8px);
+        transition: .2s;
+      }
+
+      .ibtn:hover {
+        transform: translateY(-2px);
+        border-color: var(--a);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 3px 14px;
+        border-radius: 99px;
+        background: linear-gradient(90deg,var(--a),var(--c));
+        color: #fff;
+        font-weight: 700;
+        font-size: .85rem;
+      }
+
+      h1 {
+        font-size: clamp(1.9rem,6.5vw,3.1rem);
+        font-weight: 900;
+        margin: .25em 0 0;
+        line-height: 1.3;
+        background: linear-gradient(90deg,var(--a),var(--b),var(--c),var(--a));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        background-size: 300% 100%;
+        animation: shine 8s linear infinite;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 300% 0;
+        }
+      }
+
+      .sub {
+        color: var(--mut);
+        margin: 0;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 16px;
+        align-items: center;
+        max-width: 580px;
+        margin: 16px auto 0;
+        padding: 14px 16px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--sh);
+        text-align: start;
+      }
+
+      .ring {
+        position: relative;
+        width: 84px;
+        height: 84px;
+      }
+
+      .ring svg {
+        transform: rotate(-90deg);
+      }
+
+      .ring circle {
+        fill: none;
+        stroke-width: 9;
+      }
+
+      .ring .bgc {
+        stroke: var(--line);
+      }
+
+      .ring .fg {
+        stroke: url(#rg);
+        stroke-linecap: round;
+        stroke-dasharray: 226;
+        stroke-dashoffset: 226;
+        transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);
+      }
+
+      .ring b {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 1.2rem;
+        font-weight: 900;
+      }
+
+      .lv {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .lv b {
+        font-size: 1.1rem;
+      }
+
+      .lv span {
+        color: var(--mut);
+        font-size: .9rem;
+      }
+
+      .xpbar {
+        height: 12px;
+        border-radius: 9px;
+        background: var(--line);
+        overflow: hidden;
+        margin: 6px 0;
+      }
+
+      .xpbar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg,var(--a),var(--b));
+        transition: width .9s cubic-bezier(.2,.8,.2,1);
+        box-shadow: 0 0 12px var(--a);
+      }
+
+      .mini3 {
+        display: flex;
+        gap: 14px;
+        font-size: .9rem;
+        color: var(--mut);
+        flex-wrap: wrap;
+      }
+
+      .mini3 b {
+        color: var(--ink);
+      }
+
+      /* nav */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 10px 12px;
+        background: color-mix(in srgb,var(--bg) 80%,transparent);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+        scrollbar-width: none;
+      }
+
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      nav button {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: .25s;
+        position: relative;
+      }
+
+      nav button:hover {
+        border-color: var(--a);
+      }
+
+      nav button.on {
+        background: linear-gradient(135deg,var(--a),var(--c));
+        color: #fff;
+        border-color: transparent;
+        box-shadow: var(--glow);
+      }
+
+      nav button.done::after {
+        content: '✓';
+        position: absolute;
+        top: -6px;
+        left: -6px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: var(--ok);
+        color: #fff;
+        font-size: 11px;
+        display: grid;
+        place-items: center;
+        line-height: 1;
+      }
+
+      main {
+        max-width: 900px;
+        margin: auto;
+        padding: 8px 14px 60px;
+      }
+
+      section {
+        display: none;
+      }
+
+      section.on {
+        display: block;
+      }
+
+      section.on>* {
+        animation: rise .6s cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      section.on>*:nth-child(2) {
+        animation-delay: .06s;
+      }
+
+      section.on>*:nth-child(3) {
+        animation-delay: .12s;
+      }
+
+      section.on>*:nth-child(4) {
+        animation-delay: .18s;
+      }
+
+      section.on>*:nth-child(5) {
+        animation-delay: .24s;
+      }
+
+      section.on>*:nth-child(n+6) {
+        animation-delay: .3s;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(26px) scale(.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 18px;
+        margin: 16px 0;
+        box-shadow: var(--sh);
+        backdrop-filter: blur(8px);
+      }
+
+      .uhead {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 18px 0 4px;
+      }
+
+      .uhead .ic {
+        width: 56px;
+        height: 56px;
+        flex: none;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        background: linear-gradient(135deg,var(--a),var(--c));
+        box-shadow: var(--glow);
+        animation: bob 3s ease-in-out infinite;
+      }
+
+      @keyframes bob {
+        50% {
+          transform: translateY(-5px) rotate(-4deg);
+        }
+      }
+
+      .uhead h2 {
+        margin: 0;
+        font-size: 1.6rem;
+        font-weight: 900;
+        line-height: 1.3;
+      }
+
+      .uhead p {
+        margin: 0;
+        color: var(--mut);
+      }
+
+      h3 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        color: var(--a);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .tip {
+        color: var(--mut);
+        font-size: .95rem;
+      }
+
+      .note {
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: color-mix(in srgb,var(--b) 13%,transparent);
+        border-inline-start: 4px solid var(--b);
+        margin: 10px 0;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .center {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .btn {
+        font-weight: 700;
+        border: 0;
+        border-radius: 12px;
+        padding: 8px 16px;
+        cursor: pointer;
+        background: linear-gradient(135deg,var(--a),var(--c));
+        color: #fff;
+        transition: .2s;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--glow);
+      }
+
+      .btn.ghost {
+        background: var(--card2);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+
+      .btn.ghost.on {
+        border-color: var(--d);
+        color: var(--d);
+      }
+
+      .chip {
+        border: 1.5px solid var(--line);
+        background: var(--card2);
+        padding: 5px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: .2s;
+        direction: ltr;
+        font-weight: 700;
+      }
+
+      .chip:hover {
+        border-color: var(--a);
+        transform: translateY(-2px);
+      }
+
+      .chip.on {
+        border-color: var(--a);
+        background: color-mix(in srgb,var(--a) 24%,transparent);
+        box-shadow: var(--glow);
+      }
+
+      input[type=range] {
+        width: 100%;
+        accent-color: var(--a);
+        height: 28px;
+      }
+
+      input[type=text],select {
+        font: inherit;
+        padding: 6px 12px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--card2);
+        color: var(--ink);
+        direction: ltr;
+      }
+
+      select {
+        direction: rtl;
+      }
+
+      input.ok {
+        border-color: var(--ok)!important;
+        box-shadow: 0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);
+      }
+
+      input.no {
+        border-color: var(--bad)!important;
+        animation: shake .45s;
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .mini {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--card2);
+        border: 1px solid var(--line);
+      }
+
+      .mini small {
+        display: block;
+        color: var(--mut);
+      }
+
+      .mini b {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+
+      .pn {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 22px 0 6px;
+      }
+
+      .pn button:disabled {
+        visibility: hidden;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--b);
+        outline-offset: 2px;
+      }
+
+      /* quiz */
+      .q {
+        padding: 14px 0;
+        border-top: 1px dashed var(--line);
+        position: relative;
+      }
+
+      .q:first-of-type {
+        border-top: 0;
+      }
+
+      .q>p {
+        margin: 0 0 10px;
+        font-weight: 700;
+        padding-inline-start: 40px;
+        min-height: 30px;
+      }
+
+      .qn {
+        position: absolute;
+        top: 14px;
+        right: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: var(--card2);
+        color: var(--a);
+        font-weight: 900;
+        border: 1px solid var(--line);
+      }
+
+      .opts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+        gap: 8px;
+      }
+
+      .opt {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        text-align: start;
+        padding: 10px 12px;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        background: var(--card2);
+        cursor: pointer;
+        transition: .2s;
+      }
+
+      .opt .L {
+        width: 26px;
+        height: 26px;
+        flex: none;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: var(--line);
+        font-weight: 800;
+        font-size: .85rem;
+      }
+
+      .opt:hover:not(:disabled) {
+        border-color: var(--a);
+        transform: translateY(-2px);
+      }
+
+      .opt:disabled {
+        cursor: default;
+      }
+
+      .opt.ok {
+        border-color: var(--ok);
+        background: color-mix(in srgb,var(--ok) 17%,transparent);
+      }
+
+      .opt.ok .L {
+        background: var(--ok);
+        color: #fff;
+      }
+
+      .opt.no {
+        border-color: var(--bad);
+        background: color-mix(in srgb,var(--bad) 14%,transparent);
+        animation: shake .45s;
+      }
+
+      .opt.no .L {
+        background: var(--bad);
+        color: #fff;
+      }
+
+      @keyframes shake {
+        20%,60% {
+          transform: translateX(-7px);
+        }
+        40%,80% {
+          transform: translateX(7px);
+        }
+      }
+
+      .fb {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .45s,padding .45s;
+        border-radius: 12px;
+        margin-top: 8px;
+        font-size: .95rem;
+      }
+
+      .fb.show {
+        max-height: 260px;
+        padding: 10px 12px;
+      }
+
+      .fb.g {
+        background: color-mix(in srgb,var(--ok) 12%,transparent);
+      }
+
+      .fb.r {
+        background: color-mix(in srgb,var(--bad) 10%,transparent);
+      }
+
+      .retry {
+        background: none;
+        border: 0;
+        color: var(--a);
+        cursor: pointer;
+        font-weight: 700;
+        text-decoration: underline;
+        padding: 0 6px;
+      }
+
+      /* flip */
+      .flips {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
+        gap: 10px;
+      }
+
+      .flip {
+        perspective: 900px;
+        height: 138px;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+
+      .fi {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform .7s cubic-bezier(.3,1.4,.5,1);
+        transform-style: preserve-3d;
+      }
+
+      .flip.on .fi {
+        transform: rotateY(180deg);
+      }
+
+      .ff,.fbk {
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        text-align: center;
+        border: 1px solid var(--line);
+      }
+
+      .ff {
+        background: linear-gradient(135deg,color-mix(in srgb,var(--a) 28%,transparent),color-mix(in srgb,var(--c) 28%,transparent));
+      }
+
+      .ff b {
+        font-size: 2.5rem;
+        line-height: 1.1;
+      }
+
+      .ff small {
+        color: var(--mut);
+      }
+
+      .fbk {
+        background: var(--card2);
+        transform: rotateY(180deg);
+        font-size: .9rem;
+        line-height: 1.5;
+      }
+
+      .fbk .ltr {
+        font-weight: 800;
+        color: var(--b);
+      }
+
+      /* number diagram */
+      svg text {
+        font-family: Tajawal,'Segoe UI',sans-serif;
+      }
+
+      .reg {
+        fill: var(--a);
+        fill-opacity: 0;
+        stroke: var(--mut);
+        stroke-width: 2;
+        transition: .5s;
+      }
+
+      .reg.hit {
+        fill-opacity: .17;
+        stroke: var(--a);
+        stroke-width: 3;
+      }
+
+      .rl {
+        fill: var(--mut);
+        font-size: 13px;
+        font-weight: 700;
+        transition: .5s;
+      }
+
+      .rl.hit {
+        fill: var(--a);
+      }
+
+      #ndot {
+        transition: transform .8s cubic-bezier(.3,1.5,.5,1);
+      }
+
+      #ndot circle {
+        fill: var(--b);
+        filter: drop-shadow(0 0 8px var(--b));
+      }
+
+      #nlp {
+        transition: transform .8s cubic-bezier(.3,1.5,.5,1);
+      }
+
+      .nl line,.nl path {
+        stroke: var(--mut);
+      }
+
+      .nl text {
+        fill: var(--mut);
+        font-size: 12px;
+      }
+
+      /* sort game */
+      .pool {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        min-height: 48px;
+        margin: 8px 0 12px;
+      }
+
+      .tok {
+        border: 1.5px solid var(--line);
+        background: var(--card2);
+        padding: 6px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 800;
+        direction: ltr;
+        transition: transform .2s,box-shadow .2s,border-color .2s;
+      }
+
+      .tok.sel {
+        border-color: var(--b);
+        box-shadow: 0 0 0 3px color-mix(in srgb,var(--b) 35%,transparent);
+        transform: translateY(-4px) scale(1.08);
+      }
+
+      .tok.placed {
+        cursor: default;
+        border-color: var(--ok);
+        background: color-mix(in srgb,var(--ok) 15%,transparent);
+        padding: 3px 10px;
+        font-size: .9rem;
+      }
+
+      .tok.wrong {
+        animation: shake .45s;
+        border-color: var(--bad);
+      }
+
+      .bins {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+        gap: 10px;
+      }
+
+      .bin {
+        min-height: 110px;
+        border: 2px dashed var(--line);
+        border-radius: 18px;
+        padding: 8px;
+        cursor: pointer;
+        transition: .25s;
+        background: none;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .bin:hover,.bin.hot {
+        border-color: var(--a);
+        background: color-mix(in srgb,var(--a) 8%,transparent);
+      }
+
+      .bin h4 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .bin small {
+        color: var(--mut);
+        font-size: .8rem;
+        line-height: 1.3;
+      }
+
+      .bin .in {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+      }
+
+      /* venn */
+      .vc {
+        fill: none;
+        stroke-width: 3;
+      }
+
+      .vr {
+        fill: var(--b);
+        fill-opacity: 0;
+        transition: fill-opacity .55s;
+      }
+
+      .vr.on {
+        fill-opacity: .38;
+      }
+
+      .tk {
+        transition: transform .7s cubic-bezier(.3,1.4,.5,1),opacity .5s;
+      }
+
+      .tk circle {
+        fill: var(--card2);
+        stroke: var(--line);
+        stroke-width: 1.5;
+        transition: .4s;
+      }
+
+      .tk text {
+        fill: var(--ink);
+        font-size: 13px;
+        font-weight: 800;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+
+      .tk.on circle {
+        fill: var(--b);
+        stroke: var(--b);
+      }
+
+      .tk.on text {
+        fill: #1a1200;
+      }
+
+      .tk.off {
+        opacity: .35;
+      }
+
+      .res {
+        font-size: 1.25rem;
+        font-weight: 900;
+        text-align: center;
+        direction: ltr;
+        margin: 6px 0;
+        min-height: 1.8em;
+      }
+
+      .res .el {
+        display: inline-block;
+        animation: pop .5s both;
+      }
+
+      @keyframes pop {
+        0% {
+          transform: scale(0);
+        }
+        60% {
+          transform: scale(1.3);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .tf {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 8px;
+      }
+
+      .stmt {
+        font-size: 1.4rem;
+        font-weight: 900;
+        text-align: center;
+        direction: ltr;
+        margin: 6px 0;
+      }
+
+      .sbout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+        min-height: 44px;
+        direction: ltr;
+      }
+
+      .sbout span {
+        padding: 4px 12px;
+        border-radius: 10px;
+        background: color-mix(in srgb,var(--c) 22%,transparent);
+        border: 1px solid var(--c);
+        font-weight: 800;
+        animation: pop .45s both;
+      }
+
+      /* machine */
+      .mach {
+        position: relative;
+        height: 170px;
+        direction: ltr;
+        margin: 8px 0;
+        overflow: hidden;
+      }
+
+      .pipe {
+        position: absolute;
+        top: 76px;
+        height: 16px;
+        border-radius: 8px;
+        background: var(--line);
+      }
+
+      .mbox {
+        position: absolute;
+        left: 50%;
+        top: 22px;
+        transform: translateX(-50%);
+        width: 160px;
+        height: 124px;
+        border-radius: 24px;
+        background: linear-gradient(135deg,var(--c),var(--a));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 900;
+        font-size: 1.35rem;
+        box-shadow: var(--glow);
+        z-index: 2;
+      }
+
+      .mbox.work {
+        animation: wob .5s ease-in-out 2;
+      }
+
+      @keyframes wob {
+        25% {
+          transform: translateX(-50%) rotate(-3deg) scale(1.04);
+        }
+        75% {
+          transform: translateX(-50%) rotate(3deg) scale(1.04);
+        }
+      }
+
+      .gear {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        fill: var(--b);
+      }
+
+      .gear.g1 {
+        top: -16px;
+        right: -14px;
+      }
+
+      .gear.g2 {
+        bottom: -14px;
+        left: -12px;
+        width: 32px;
+        height: 32px;
+      }
+
+      .mbox.work .gear {
+        animation: spin .5s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .ball {
+        position: absolute;
+        top: 56px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 1.1rem;
+        background: var(--b);
+        color: #1a1200;
+        box-shadow: 0 8px 20px rgba(0,0,0,.35);
+        z-index: 1;
+      }
+
+      .ball.out {
+        background: var(--a);
+        color: #062420;
+        z-index: 3;
+      }
+
+      .hist {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        direction: ltr;
+        justify-content: center;
+      }
+
+      .hist span {
+        padding: 2px 10px;
+        border-radius: 10px;
+        background: var(--card2);
+        border: 1px solid var(--line);
+        font-weight: 700;
+        animation: pop .4s both;
+      }
+
+      /* arrow diagrams */
+      .ad {
+        display: block;
+        margin: auto;
+        width: 100%;
+        max-width: 360px;
+        direction: ltr;
+      }
+
+      .ad ellipse {
+        fill: color-mix(in srgb,var(--c) 8%,transparent);
+        stroke: var(--line);
+        stroke-width: 2;
+      }
+
+      .ad .nd circle {
+        fill: var(--card2);
+        stroke: var(--mut);
+        stroke-width: 1.5;
+        transition: .4s;
+      }
+
+      .ad .nd text {
+        fill: var(--ink);
+        font-weight: 800;
+        font-size: 14px;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+
+      .ad .nd.hl circle {
+        fill: var(--b);
+        stroke: var(--b);
+      }
+
+      .ad .nd.hl text {
+        fill: #1a1200;
+      }
+
+      .ad .nd.dim {
+        opacity: .3;
+      }
+
+      .ad .arr {
+        fill: none;
+        stroke: var(--a);
+        stroke-width: 2.6;
+        stroke-dasharray: 400;
+        stroke-dashoffset: 400;
+        animation: draw .9s forwards;
+      }
+
+      .ad .bad {
+        stroke: var(--d);
+      }
+
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .ad .lbl {
+        fill: var(--mut);
+        font-size: 13px;
+        font-weight: 700;
+        text-anchor: middle;
+      }
+
+      /* plot */
+      .plotwrap {
+        position: relative;
+      }
+
+      canvas.plot {
+        width: 100%;
+        height: 340px;
+        display: block;
+        border-radius: 16px;
+        background: var(--card2);
+        border: 1px solid var(--line);
+        touch-action: pan-y;
+        cursor: crosshair;
+      }
+
+      canvas.plot.sm {
+        height: 240px;
+      }
+
+      .ptag {
+        position: absolute;
+        pointer-events: none;
+        padding: 2px 10px;
+        border-radius: 10px;
+        background: var(--b);
+        color: #1a1200;
+        font-weight: 800;
+        font-size: .85rem;
+        direction: ltr;
+        transform: translate(-50%,-140%);
+        opacity: 0;
+        transition: opacity .2s;
+        white-space: nowrap;
+      }
+
+      .eq {
+        font-size: 1.45rem;
+        font-weight: 900;
+        text-align: center;
+        direction: ltr;
+        margin: 10px 0;
+        color: var(--b);
+        min-height: 1.6em;
+      }
+
+      .sl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 12px;
+        align-items: center;
+      }
+
+      .sl label {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .sl label b {
+        color: var(--b);
+        direction: ltr;
+        display: inline-block;
+        min-width: 34px;
+      }
+
+      /* laws */
+      .laws {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+        gap: 10px;
+      }
+
+      .law {
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        padding: 10px 14px;
+        background: var(--card2);
+        cursor: pointer;
+        text-align: start;
+        transition: .25s;
+      }
+
+      .law:hover {
+        border-color: var(--b);
+        transform: translateY(-2px);
+      }
+
+      .law.open {
+        border-color: var(--a);
+        box-shadow: var(--glow);
+      }
+
+      .law .f {
+        font-size: 1.2rem;
+        font-weight: 900;
+        direction: ltr;
+        display: block;
+        text-align: left;
+      }
+
+      .law .n {
+        color: var(--mut);
+        font-size: .88rem;
+      }
+
+      .law .st {
+        display: none;
+        margin-top: 6px;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .law.open .st {
+        display: block;
+      }
+
+      .law .st div {
+        opacity: 0;
+        animation: slide .45s forwards;
+        color: var(--a);
+        font-weight: 800;
+      }
+
+      @keyframes slide {
+        from {
+          opacity: 0;
+          transform: translateX(-14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .steps {
+        direction: ltr;
+        text-align: left;
+        margin: 8px 0;
+      }
+
+      .steps div {
+        padding: 6px 12px;
+        margin: 5px 0;
+        border-radius: 10px;
+        background: var(--card2);
+        border-left: 4px solid var(--a);
+        animation: slide .45s both;
+      }
+
+      .steps div small {
+        color: var(--mut);
+        margin-left: 8px;
+        direction: rtl;
+        unicode-bidi: isolate;
+      }
+
+      .steps div.fin {
+        border-left-color: var(--b);
+        font-weight: 900;
+      }
+
+      .big {
+        font-size: 1.5rem;
+        font-weight: 900;
+        text-align: center;
+        direction: ltr;
+        color: var(--b);
+        margin: 6px 0;
+      }
+
+      /* homework */
+      .hwq {
+        padding: 14px 0;
+        border-top: 1px dashed var(--line);
+      }
+
+      .hwq:first-child {
+        border-top: 0;
+      }
+
+      .hwq>p {
+        margin: 0 0 8px;
+        font-weight: 800;
+      }
+
+      .tbl {
+        display: grid;
+        grid-template-columns: repeat(5,1fr);
+        gap: 6px;
+        direction: ltr;
+        max-width: 420px;
+        margin: 6px auto;
+      }
+
+      .tbl div {
+        text-align: center;
+        font-weight: 800;
+        padding: 4px;
+        border-radius: 8px;
+        background: var(--card2);
+      }
+
+      .tbl input {
+        width: 100%;
+        text-align: center;
+        padding: 6px 2px;
+      }
+
+      /* challenge */
+      .chal {
+        text-align: center;
+      }
+
+      .tring {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: auto;
+      }
+
+      .tring svg {
+        transform: rotate(-90deg);
+      }
+
+      .tring circle {
+        fill: none;
+        stroke-width: 10;
+      }
+
+      .tring .fg {
+        stroke: var(--b);
+        stroke-linecap: round;
+        stroke-dasharray: 327;
+        transition: stroke-dashoffset .1s linear,stroke .3s;
+      }
+
+      .tring b {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        font-weight: 900;
+      }
+
+      .cq {
+        font-size: 1.35rem;
+        font-weight: 900;
+        margin: 12px 0;
+        min-height: 2em;
+      }
+
+      .cq.flash {
+        animation: pop .35s;
+      }
+
+      .mult {
+        display: inline-block;
+        padding: 2px 12px;
+        border-radius: 99px;
+        background: var(--d);
+        color: #fff;
+        font-weight: 900;
+        animation: pop .4s;
+      }
+
+      .trophy {
+        font-size: 4rem;
+        animation: bob 2s ease-in-out infinite;
+      }
+
+      /* fx */
+      #cf {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 100;
+        width: 100%;
+        height: 100%;
+      }
+
+      #toasts {
+        position: fixed;
+        bottom: calc(18px + env(safe-area-inset-bottom,0px));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 101;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .toast {
+        padding: 8px 20px;
+        border-radius: 99px;
+        background: linear-gradient(135deg,var(--b),#ff7a00);
+        color: #1a1200;
+        font-weight: 900;
+        box-shadow: 0 8px 24px rgba(0,0,0,.3);
+        animation: tin .45s cubic-bezier(.2,1.6,.4,1);
+        white-space: nowrap;
+      }
+
+      .toast.out {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: .4s;
+      }
+
+      @keyframes tin {
+        from {
+          opacity: 0;
+          transform: translateY(24px) scale(.7);
+        }
+      }
+
+      @media (max-width:520px) {
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: auto 1fr;
+          padding: 12px;
+        }
+        .ring {
+          width: 72px;
+          height: 72px;
+        }
+        .ring svg {
+          width: 72px;
+          height: 72px;
+        }
+      }
+
+      @media (prefers-reduced-motion:reduce) {
+        *,*::before,*::after {
+          animation-duration: .01ms!important;
+          animation-iteration-count: 1!important;
+          transition-duration: .01ms!important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="cf"></canvas>
+    <div id="toasts" aria-live="polite"></div>
+
+    <header class="hero">
+      <canvas id="bg"></canvas>
+      <div class="in">
+        <div class="top">
+          <button class="ibtn" id="snd" title="الصوت">🔊</button>
+          <span class="badge">م.م. أبرار علي قاسم</span>
+          <div class="row" style="gap:6px">
+            <button class="ibtn" id="thm" title="الوضع الليلي/النهاري">🌓</button>
+            <button class="ibtn" id="rst" title="ابدأ من جديد">↺</button>
+          </div>
+        </div>
+        <h1>Calculus 1 · المحاضرة الأولى</h1>
+        <p class="sub">الأعداد · المجموعات · الدوال · الرسم · الأسس</p>
+        <div class="stats">
+          <div class="ring">
+            <svg width="84" height="84" viewBox="0 0 84 84">
+              <defs>
+                <linearGradient id="rg">
+                  <stop offset="0" stop-color="#22d3b6"/>
+                  <stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+              <circle class="bgc" cx="42" cy="42" r="36"/>
+              <circle class="fg" id="ringfg" cx="42" cy="42" r="36"/>
+            </svg>
+            <b id="ringt">0%</b>
+          </div>
+          <div>
+            <div class="lv">
+              <b id="lvname">مبتدئ 🌱</b>
+              <span id="xpt">0 XP</span>
+            </div>
+            <div class="xpbar">
+              <i id="xpbar"></i>
+            </div>
+            <div class="mini3">
+              <span>🔥 سلسلة: <b id="stk">0</b></span>
+              <span>✅ صح: <b id="cor">0</b></span>
+              <span>🏆 أعلى تحدي: <b id="bst">0</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav id="nav"></nav>
+
+    <main>
+      <!-- ============ U1 NUMBERS ============ -->
+      <section id="u1">
+        <div class="uhead">
+          <div class="ic">🔢</div>
+          <div>
+            <h2>الأعداد <span class="ltr">Numbers</span></h2>
+            <p>منين جاية الأعداد وشلون نصنّفها؟</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🃏 اقلب البطاقة</h3>
+          <p class="tip">دوس على كل بطاقة حتى تشوف التعريف والأمثلة.</p>
+          <div class="flips">
+            <button class="flip">
+              <div class="fi">
+                <div class="ff">
+                  <b>ℕ</b>
+                  <span>الطبيعية</span>
+                  <small>Natural</small>
+                </div>
+                <div class="fbk"><span class="ltr">{1, 2, 3, 4, …}</span>أعداد العدّ. تبدأ من 1 وما تنتهي.</div>
+              </div>
+            </button>
+            <button class="flip">
+              <div class="fi">
+                <div class="ff">
+                  <b>ℤ</b>
+                  <span>الصحيحة</span>
+                  <small>Integers</small>
+                </div>
+                <div class="fbk"><span class="ltr">{…, −2, −1, 0, 1, 2, …}</span>الطبيعية + الصفر + السالبة.</div>
+              </div>
+            </button>
+            <button class="flip">
+              <div class="fi">
+                <div class="ff">
+                  <b>ℚ</b>
+                  <span>النسبية</span>
+                  <small>Rational</small>
+                </div>
+                <div class="fbk"><span class="ltr">a/b , b ≠ 0</span>أي عدد ينكتب كسر. مثل 0.75 = 3/4 و 0.333… = 1/3</div>
+              </div>
+            </button>
+            <button class="flip">
+              <div class="fi">
+                <div class="ff">
+                  <b>𝕀</b>
+                  <span>غير النسبية</span>
+                  <small>Irrational</small>
+                </div>
+                <div class="fbk"><span class="ltr">√2 , π , e</span>كسرها العشري لا ينتهي ولا يتكرر.</div>
+              </div>
+            </button>
+            <button class="flip">
+              <div class="fi">
+                <div class="ff">
+                  <b>ℝ</b>
+                  <span>الحقيقية</span>
+                  <small>Real</small>
+                </div>
+                <div class="fbk"><span class="ltr">ℝ = ℚ ∪ 𝕀</span>كل النقاط على خط الأعداد.</div>
+              </div>
+            </button>
+          </div>
+          <div class="note">السلسلة: <span class="ltr">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</span> — يعني كل عدد طبيعي هو صحيح، وكل صحيح هو نسبي، وكل نسبي هو حقيقي.</div>
+        </div>
+
+        <div class="card">
+          <h3>🎯 وين يسكن العدد؟</h3>
+          <p class="tip">اختار عدد وشوف النقطة تطير لمكانه بالمخطط وعلى خط الأعداد.</p>
+          <div class="row center" id="nchips"></div>
+          <svg viewBox="0 0 360 236" style="width:100%;max-width:480px;display:block;margin:10px auto" aria-label="مخطط المجموعات">
+            <rect class="reg" id="rR" x="4" y="4" width="352" height="228" rx="22"/>
+            <circle class="reg" id="rQ" cx="140" cy="126" r="100"/>
+            <circle class="reg" id="rZ" cx="140" cy="148" r="74"/>
+            <circle class="reg" id="rN" cx="140" cy="172" r="44"/>
+            <ellipse class="reg" id="rI" cx="298" cy="126" rx="48" ry="82"/>
+            <text class="rl" id="lR" x="20" y="24">ℝ</text>
+            <text class="rl" id="lQ" x="140" y="44" text-anchor="middle">ℚ</text>
+            <text class="rl" id="lZ" x="140" y="94" text-anchor="middle">ℤ</text>
+            <text class="rl" id="lN" x="140" y="146" text-anchor="middle">ℕ</text>
+            <text class="rl" id="lI" x="298" y="62" text-anchor="middle">𝕀</text>
+            <g id="ndot">
+              <circle r="9"/>
+            </g>
+          </svg>
+          <svg class="nl" viewBox="0 0 360 60" style="width:100%;max-width:480px;display:block;margin:auto;direction:ltr">
+            <line x1="10" y1="30" x2="350" y2="30" stroke-width="2"/>
+            <g id="nlticks"></g>
+            <g id="nlp">
+              <path d="M0 18 L-7 6 L7 6 Z" style="fill:var(--b);stroke:none"/>
+              <circle cx="0" cy="30" r="6" style="fill:var(--b)"/>
+            </g>
+          </svg>
+          <p id="ntxt" class="big" style="font-size:1.1rem;min-height:3.2em;direction:rtl"></p>
+        </div>
+
+        <div class="card">
+          <h3>🧺 لعبة التصنيف</h3>
+          <p class="tip">اختار عدد، بعدين دوس على <b>أصغر</b> مجموعة ينتمي إلها. (+3 XP لكل صح)</p>
+          <div class="pool" id="pool"></div>
+          <div class="bins" id="bins"></div>
+          <div class="row center" style="margin-top:10px">
+            <span id="sortmsg" class="tip"></span>
+            <button class="btn ghost" id="sortnew">🔀 جولة جديدة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>✍️ اختبر نفسك</h3>
+          <div id="q1"></div>
+        </div>
+      </section>
+
+      <!-- ============ U2 SETS ============ -->
+      <section id="u2">
+        <div class="uhead">
+          <div class="ic">⭕</div>
+          <div>
+            <h2>المجموعات <span class="ltr">Sets</span></h2>
+            <p>اتحاد، تقاطع، فرق — شوفها بعينك.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🎨 مخطط فِن الحي</h3>
+          <p class="tip">غيّر عناصر A و B بنفسك (افصل بفاصلة)، واختار العملية.</p>
+          <div class="grid2">
+            <label class="row">A = { <input type="text" id="inA" value="1,2,3" style="flex:1;min-width:0"> }</label>
+            <label class="row">B = { <input type="text" id="inB" value="3,4,5" style="flex:1;min-width:0"> }</label>
+          </div>
+          <div class="row center" style="margin-top:10px" id="ops">
+            <button class="chip on" data-op="u">A ∪ B</button>
+            <button class="chip" data-op="i">A ∩ B</button>
+            <button class="chip" data-op="ab">A − B</button>
+            <button class="chip" data-op="ba">B − A</button>
+          </div>
+          <svg id="venn" viewBox="0 0 360 220" style="width:100%;max-width:480px;display:block;margin:8px auto;direction:ltr">
+            <defs>
+              <clipPath id="cA">
+                <circle cx="130" cy="110" r="88"/>
+              </clipPath>
+              <mask id="mNB">
+                <rect width="360" height="220" fill="#fff"/>
+                <circle cx="230" cy="110" r="88" fill="#000"/>
+              </mask>
+              <mask id="mNA">
+                <rect width="360" height="220" fill="#fff"/>
+                <circle cx="130" cy="110" r="88" fill="#000"/>
+              </mask>
+            </defs>
+            <circle class="vr" id="vrA" cx="130" cy="110" r="88" mask="url(#mNB)"/>
+            <circle class="vr" id="vrI" cx="230" cy="110" r="88" clip-path="url(#cA)"/>
+            <circle class="vr" id="vrB" cx="230" cy="110" r="88" mask="url(#mNA)"/>
+            <circle class="vc" cx="130" cy="110" r="88" style="stroke:var(--a)"/>
+            <circle class="vc" cx="230" cy="110" r="88" style="stroke:var(--c)"/>
+            <text x="40" y="30" style="fill:var(--a);font-weight:900;font-size:20px">A</text>
+            <text x="310" y="30" style="fill:var(--c);font-weight:900;font-size:20px">B</text>
+            <g id="tks"></g>
+          </svg>
+          <div class="res" id="vres"></div>
+          <p class="tip center" id="vexp" style="text-align:center"></p>
+        </div>
+
+        <div class="card">
+          <h3>🔣 الرموز</h3>
+          <div class="grid2">
+            <div class="mini">
+              <small>ينتمي</small>
+              <b>3 ∈ A</b>
+            </div>
+            <div class="mini">
+              <small>لا ينتمي</small>
+              <b>7 ∉ A</b>
+            </div>
+            <div class="mini">
+              <small>مجموعة جزئية</small>
+              <b>{1,2} ⊂ {1,2,3}</b>
+            </div>
+            <div class="mini">
+              <small>المجموعة الخالية</small>
+              <b>Ø = { }</b>
+            </div>
+          </div>
+          <h3 style="margin-top:16px">⚡ صح لو خطأ؟ (على A و B اللي فوق)</h3>
+          <div class="stmt" id="stmt"></div>
+          <div class="tf">
+            <button class="btn" id="tfT">✔ صح</button>
+            <button class="btn ghost" id="tfF">✘ خطأ</button>
+          </div>
+          <p class="tip" id="tfmsg" style="text-align:center;min-height:1.8em"></p>
+        </div>
+
+        <div class="card">
+          <h3>🏗️ صانع المجموعات (Set-builder)</h3>
+          <div class="row center">
+            <span class="ltr" style="font-weight:900">{ x | x</span>
+            <select id="sbc">
+              <option value="e">عدد زوجي</option>
+              <option value="o">عدد فردي</option>
+              <option value="p">عدد أولي</option>
+              <option value="s">مربع كامل</option>
+              <option value="t">من مضاعفات 3</option>
+            </select>
+            <span>أقل من</span>
+            <b id="sbnv" class="ltr" style="color:var(--b)">10</b>
+            <span class="ltr" style="font-weight:900">}</span>
+          </div>
+          <input type="range" id="sbn" min="3" max="40" value="10" aria-label="الحد">
+          <div class="sbout" id="sbout"></div>
+          <p class="tip center" id="sbinfo" style="text-align:center"></p>
+        </div>
+
+        <div class="card">
+          <h3>✍️ اختبر نفسك</h3>
+          <div id="q2"></div>
+        </div>
+      </section>
+
+      <!-- ============ U3 FUNCTION ============ -->
+      <section id="u3">
+        <div class="uhead">
+          <div class="ic">⚙️</div>
+          <div>
+            <h2>الدالة <span class="ltr">Function</span></h2>
+            <p>كل مدخل x إله مخرج واحد فقط.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🏭 آلة الدالة</h3>
+          <div class="row center" id="mfns"></div>
+          <div class="mach" id="mach">
+            <div class="pipe" style="left:4%;width:30%"></div>
+            <div class="pipe" style="right:4%;width:30%"></div>
+            <div class="mbox" id="mbox">
+              <span id="mlab">2x + 1</span>
+              <svg class="gear g1" viewBox="0 0 24 24">
+                <path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 5.1v-2.2l-2.3-.5a7 7 0 00-.7-1.6l1.3-2-1.6-1.6-2 1.3a7 7 0 00-1.6-.7L13.6 3h-2.2l-.5 2.3a7 7 0 00-1.6.7l-2-1.3-1.6 1.6 1.3 2a7 7 0 00-.7 1.6L3 10.9v2.2l2.3.5c.2.6.4 1.1.7 1.6l-1.3 2 1.6 1.6 2-1.3c.5.3 1 .5 1.6.7l.5 2.3h2.2l.5-2.3c.6-.2 1.1-.4 1.6-.7l2 1.3 1.6-1.6-1.3-2c.3-.5.5-1 .7-1.6z"/>
+              </svg>
+              <svg class="gear g2" viewBox="0 0 24 24">
+                <path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 5.1v-2.2l-2.3-.5a7 7 0 00-.7-1.6l1.3-2-1.6-1.6-2 1.3a7 7 0 00-1.6-.7L13.6 3h-2.2l-.5 2.3a7 7 0 00-1.6.7l-2-1.3-1.6 1.6 1.3 2a7 7 0 00-.7 1.6L3 10.9v2.2l2.3.5c.2.6.4 1.1.7 1.6l-1.3 2 1.6 1.6 2-1.3c.5.3 1 .5 1.6.7l.5 2.3h2.2l.5-2.3c.6-.2 1.1-.4 1.6-.7l2 1.3 1.6-1.6-1.3-2c.3-.5.5-1 .7-1.6z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="sl">
+            <label>x = <b id="mxv">3</b></label>
+            <input type="range" id="mx" min="-5" max="6" value="3" aria-label="x">
+          </div>
+          <div class="row center">
+            <button class="btn" id="mrun">▶ شغّل الآلة</button>
+            <button class="btn ghost" id="mclr">مسح</button>
+          </div>
+          <p class="tip center" style="text-align:center;margin:8px 0 2px">الأزواج المرتبة (x , f(x)):</p>
+          <div class="hist" id="mhist"></div>
+          <canvas class="plot sm" id="mplot" style="margin-top:10px"></canvas>
+          <div id="guessbox"></div>
+        </div>
+
+        <div class="card">
+          <h3>🕵️ احزر قاعدة الآلة السرية</h3>
+          <p class="tip">الآلة مخفية! جرّب أي x وشوف الناتج، بعدين اختار القاعدة الصحيحة.</p>
+          <div class="row center">
+            <div class="mbox" style="position:static;transform:none;width:120px;height:70px;font-size:2rem">❓</div>
+          </div>
+          <div class="sl" style="margin-top:8px">
+            <label>x = <b id="sxv">1</b></label>
+            <input type="range" id="sx" min="-4" max="5" value="1" aria-label="x">
+          </div>
+          <div class="row center">
+            <button class="btn" id="stry">جرّب</button>
+          </div>
+          <div class="hist" id="shist" style="margin:8px 0"></div>
+          <div class="opts" id="sopts"></div>
+          <p id="smsg" class="tip" style="text-align:center;min-height:1.8em"></p>
+          <div class="row center">
+            <button class="btn ghost" id="snew">🔄 آلة سرية ثانية</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🏹 هل العلاقة دالة؟</h3>
+          <p class="tip">الشرط: كل عنصر بـ A يطلع منه <b>سهم واحد بالضبط</b>.</p>
+          <svg class="ad" id="adq"></svg>
+          <div class="tf">
+            <button class="btn" id="adY">نعم، دالة</button>
+            <button class="btn ghost" id="adN">لا، مو دالة</button>
+          </div>
+          <p id="admsg" style="text-align:center;font-weight:700;min-height:2em"></p>
+          <div class="row center">
+            <button class="btn ghost" id="adnext">العلاقة التالية ⟵</button>
+            <span class="tip" id="adc"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🗺️ Domain · Codomain · Range</h3>
+          <p class="tip">الدالة <span class="ltr">f(x) = x²</span> من A إلى B. دوس على كل مصطلح:</p>
+          <div class="row center">
+            <button class="chip" data-dr="d">Domain المجال</button>
+            <button class="chip" data-dr="c">Codomain المجال المقابل</button>
+            <button class="chip" data-dr="r">Range المدى</button>
+          </div>
+          <svg class="ad" id="addr"></svg>
+          <p id="drtxt" style="text-align:center;font-weight:700;min-height:2em"></p>
+        </div>
+
+        <div class="card">
+          <h3>✍️ اختبر نفسك</h3>
+          <div id="q3"></div>
+        </div>
+      </section>
+
+      <!-- ============ U4 GRAPH ============ -->
+      <section id="u4">
+        <div class="uhead">
+          <div class="ic">📈</div>
+          <div>
+            <h2>رسم الدوال <span class="ltr">Graphing</span></h2>
+            <p>راسم حقيقي — حرّك، حوّل، واختبر.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🖊️ الراسم الذكي</h3>
+          <div class="row center" id="bchips"></div>
+          <div class="eq" id="eq"></div>
+          <div class="plotwrap">
+            <canvas class="plot" id="pl"></canvas>
+            <div class="ptag" id="ptag"></div>
+          </div>
+          <p class="tip" style="text-align:center;margin:4px 0">مرّر إصبعك/الماوس على الرسم لتشوف إحداثيات أي نقطة.</p>
+          <div class="sl" id="tsl">
+            <label>a <b id="av">1</b></label>
+            <input type="range" id="sa" min="-3" max="3" step="0.5" value="1" aria-label="a">
+            <label>h <b id="hv">0</b></label>
+            <input type="range" id="sh" min="-4" max="4" step="1" value="0" aria-label="h">
+            <label>k <b id="kv">0</b></label>
+            <input type="range" id="sk" min="-4" max="4" step="1" value="0" aria-label="k">
+          </div>
+          <p class="tip" style="margin:2px 0" id="tinfo">الشكل العام: <span class="ltr">a·f(x − h) + k</span> — a يمط/يقلب، h يزحف يمين/يسار، k يصعد/ينزل.</p>
+          <div class="row center" style="margin:8px 0">
+            <button class="btn ghost" id="vlt">📏 اختبار الخط العمودي</button>
+            <button class="btn ghost" id="preset">↺ إعادة التحويلات</button>
+            <button class="btn ghost" id="redraw">▶ ارسم من جديد</button>
+          </div>
+          <div class="grid2">
+            <div class="mini">
+              <small>المجال Domain</small>
+              <b id="dom"></b>
+            </div>
+            <div class="mini">
+              <small>المدى Range</small>
+              <b id="rng"></b>
+            </div>
+          </div>
+          <div class="note" id="pnote"></div>
+        </div>
+
+        <div class="card">
+          <h3>🎮 طابق الرسم بالمعادلة</h3>
+          <canvas class="plot sm" id="mg"></canvas>
+          <div class="opts" id="mgo" style="margin-top:10px"></div>
+          <p id="mgmsg" style="text-align:center;font-weight:700;min-height:1.8em"></p>
+          <div class="row center">
+            <button class="btn ghost" id="mgn">رسم ثاني ⟵</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>✍️ اختبر نفسك</h3>
+          <div id="q4"></div>
+        </div>
+      </section>
+
+      <!-- ============ U5 EXP ============ -->
+      <section id="u5">
+        <div class="uhead">
+          <div class="ic">⚡</div>
+          <div>
+            <h2>الدوال الأسية <span class="ltr">Exponentials</span></h2>
+            <p>قوانين الأسس بالتفصيل الممل.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📜 القوانين</h3>
+          <p class="tip">دوس على أي قانون حتى ينحل مثال خطوة بخطوة.</p>
+          <div class="laws" id="laws"></div>
+        </div>
+
+        <div class="card">
+          <h3>🪜 حلّال خطوة بخطوة</h3>
+          <div class="row center" id="spch"></div>
+          <div class="big" id="spq"></div>
+          <div class="steps" id="spst"></div>
+          <div class="row center">
+            <button class="btn" id="spnext">الخطوة التالية ⟵</button>
+            <button class="btn ghost" id="sprst">من جديد</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🧮 الأس الكسري</h3>
+          <div class="row center">
+            <span>الأساس b:</span>
+            <select id="rb">
+              <option>4</option>
+              <option>8</option>
+              <option selected>16</option>
+              <option>27</option>
+              <option>32</option>
+              <option>64</option>
+              <option>81</option>
+            </select>
+          </div>
+          <div class="sl" style="margin-top:8px">
+            <label>p <b id="rpv">3</b></label>
+            <input type="range" id="rp" min="-3" max="4" value="3" aria-label="p">
+            <label>q <b id="rqv">4</b></label>
+            <input type="range" id="rq" min="2" max="6" value="4" aria-label="q">
+          </div>
+          <div class="steps" id="rout"></div>
+        </div>
+
+        <div class="card">
+          <h3>📈 رسم <span class="ltr">y = aˣ</span></h3>
+          <div class="sl">
+            <label>a <b id="eav">2</b></label>
+            <input type="range" id="ea" min="0.2" max="4" step="0.1" value="2" aria-label="a">
+          </div>
+          <canvas class="plot sm" id="ep"></canvas>
+          <div class="note" id="enote"></div>
+        </div>
+
+        <div class="card">
+          <h3>✍️ اختبر نفسك</h3>
+          <div id="q5"></div>
+        </div>
+      </section>
+
+      <!-- ============ U6 HW ============ -->
+      <section id="u6">
+        <div class="uhead">
+          <div class="ic">📝</div>
+          <div>
+            <h2>الواجب البيتي</h2>
+            <p>اكتب جوابك وتحقق — وإذا علكت شوف الحل خطوة خطوة.</p>
+          </div>
+        </div>
+
+        <div class="card" id="hw"></div>
+      </section>
+
+      <!-- ============ U7 CHALLENGE ============ -->
+      <section id="u7">
+        <div class="uhead">
+          <div class="ic">🏆</div>
+          <div>
+            <h2>تحدي الدقيقة</h2>
+            <p>60 ثانية — جاوب أكثر عدد ممكن. السلسلة تضاعف نقاطك!</p>
+          </div>
+        </div>
+
+        <div class="card chal" id="chal"></div>
+      </section>
+    </main>
+
+    <script>
+      "use strict";
+
+      const $ = (s, r = document) => r.querySelector(s),
+        $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const el = (t, c, h) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (h != null) e.innerHTML = h;
+        return e;
+      };
+      const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+      const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const shuffle = a => {
+        a = [...a];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      const formatNumber = n => {
+        n = Math.round(n * 100) / 100;
+        return (n < 0 ? '−' : '') + Math.abs(n);
+      };
+      const isolateMathText = s => String(s).replace(/[^\u0600-\u06FF؟،<>]+/g, m => /[^\s.:!]/.test(m) ? m.replace(/^(\s*)([\s\S]*?)(\s*)$/, (_, a, b, c) => a + '<bdi dir="ltr">' + b + '</bdi>' + c) : m);
+      const SUP = {
+        '0': '⁰',
+        '1': '¹',
+        '2': '²',
+        '3': '³',
+        '4': '⁴',
+        '5': '⁵',
+        '6': '⁶',
+        '7': '⁷',
+        '8': '⁸',
+        '9': '⁹',
+        '-': '⁻',
+        '−': '⁻'
+      };
+      const superscript = n => String(n).split('').map(c => SUP[c] || c).join('');
+
+      /* ---------- state ---------- */
+      let progressState = {
+        xp: 0,
+        ans: {},
+        best: 0,
+        sound: true,
+        theme: 'dark',
+        hw: {},
+        streak: 0,
+        sort: 0
+      };
+      try {
+        Object.assign(progressState, JSON.parse(localStorage.getItem('c1pro') || '{}'));
+      } catch (e) {}
+      const saveProgress = () => {
+        try {
+          localStorage.setItem('c1pro', JSON.stringify(progressState));
+        } catch (e) {}
+      };
+      document.documentElement.dataset.theme = progressState.theme;
+
+      /* ---------- sound ---------- */
+      let audioContext;
+
+      function tone(f, d = .12, type = 'sine', v = .07, delay = 0) {
+        if (!progressState.sound) return;
+        try {
+          audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+          const o = audioContext.createOscillator(),
+            g = audioContext.createGain(),
+            t = audioContext.currentTime + delay;
+          o.type = type;
+          o.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(v, t);
+          g.gain.exponentialRampToValueAtTime(.0001, t + d);
+          o.connect(g);
+          g.connect(audioContext.destination);
+          o.start(t);
+          o.stop(t + d + .02);
+        } catch (e) {}
+      }
+      const soundEffects = {
+        ok() {
+          tone(660, .1);
+          tone(990, .16, 'sine', .07, .08);
+        },
+        bad() {
+          tone(180, .22, 'square', .035);
+        },
+        lvl() {
+          [523, 659, 784, 1046].forEach((f, i) => tone(f, .18, 'triangle', .08, i * .11));
+        },
+        pop() {
+          tone(880, .05, 'sine', .04);
+        },
+        whir() {
+          tone(220, .4, 'sawtooth', .02);
+          tone(330, .4, 'sawtooth', .015, .1);
+        }
+      };
+      $('#snd').onclick = () => {
+        progressState.sound = !progressState.sound;
+        saveProgress();
+        $('#snd').textContent = progressState.sound ? '🔊' : '🔇';
+      };
+      $('#snd').textContent = progressState.sound ? '🔊' : '🔇';
+
+      /* ---------- confetti ---------- */
+      const cf = $('#cf'),
+        cc = cf.getContext('2d');
+      let parts = [],
+        cfOn = false;
+
+      function cfSize() {
+        const d = devicePixelRatio || 1;
+        cf.width = innerWidth * d;
+        cf.height = innerHeight * d;
+        cc.setTransform(d, 0, 0, d, 0, 0);
+      }
+      cfSize();
+      addEventListener('resize', cfSize);
+
+      function confetti(n = 60, x = innerWidth / 2, y = innerHeight / 3) {
+        if (prefersReducedMotion) return;
+        const cs = ['#22d3b6', '#ffb627', '#8b5cf6', '#f43f5e', '#38bdf8', '#a3e635'];
+        for (let i = 0; i < n; i++) parts.push({
+          x,
+          y,
+          vx: (Math.random() - .5) * 13,
+          vy: -Math.random() * 11 - 3,
+          w: Math.random() * 7 + 5,
+          h: Math.random() * 5 + 3,
+          c: cs[i % cs.length],
+          a: Math.random() * 6,
+          va: (Math.random() - .5) * .35,
+          l: 90 + Math.random() * 60
+        });
+        if (!cfOn) {
+          cfOn = true;
+          requestAnimationFrame(cfLoop);
+        }
+      }
+
+      function cfLoop() {
+        cc.clearRect(0, 0, innerWidth, innerHeight);
+        parts = parts.filter(p => p.l-- > 0 && p.y < innerHeight + 20);
+        parts.forEach(p => {
+          p.vy += .3;
+          p.vx *= .99;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.va;
+          cc.save();
+          cc.globalAlpha = Math.min(1, p.l / 30);
+          cc.translate(p.x, p.y);
+          cc.rotate(p.a);
+          cc.fillStyle = p.c;
+          cc.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cc.restore();
+        });
+        if (parts.length) requestAnimationFrame(cfLoop);else {
+          cfOn = false;
+          cc.clearRect(0, 0, innerWidth, innerHeight);
+        }
+      }
+      const burstAt = (e, n = 28) => {
+        const r = e.getBoundingClientRect();
+        confetti(n, r.left + r.width / 2, r.top + r.height / 2);
+      };
+
+      function toast(t, ms = 1300) {
+        const e = el('div', 'toast', t);
+        $('#toasts').appendChild(e);
+        setTimeout(() => e.classList.add('out'), ms);
+        setTimeout(() => e.remove(), ms + 450);
+      }
+
+      /* ---------- XP / HUD ---------- */
+      const levelNames = ['مبتدئ 🌱', 'متعلّم 📘', 'متمكّن ⚡', 'محترف 🔥', 'نجم الصف ⭐', 'أسطورة الكالكولس 👑'],
+        xpPerLevel = 70;
+      const levelIndex = x => Math.min(Math.floor(x / xpPerLevel), levelNames.length - 1);
+
+      function addXP(n) {
+        const b = levelIndex(progressState.xp);
+        progressState.xp += n;
+        saveProgress();
+        toast('+' + n + ' XP ✨');
+        if (levelIndex(progressState.xp) > b) {
+          setTimeout(() => {
+            soundEffects.lvl();
+            confetti(160);
+            toast('🎉 مستوى جديد: ' + levelNames[levelIndex(progressState.xp)], 2600);
+          }, 350);
+        }
+        updateProgressDisplay();
+      }
+
+      function good(e, n = 10) {
+        soundEffects.ok();
+        progressState.streak++;
+        if (e) burstAt(e);
+        addXP(n);
+        if (progressState.streak && progressState.streak % 5 == 0) toast('🔥 سلسلة ' + progressState.streak + ' إجابات صح!', 1800);
+      }
+
+      function bad() {
+        soundEffects.bad();
+        progressState.streak = 0;
+        saveProgress();
+        updateProgressDisplay();
+      }
+      let questionCount = 0;
+
+      function updateProgressDisplay() {
+        const L = levelIndex(progressState.xp),
+          inL = L == levelNames.length - 1 ? xpPerLevel : progressState.xp - L * xpPerLevel;
+        $('#lvname').textContent = levelNames[L];
+        $('#xpt').textContent = progressState.xp + ' XP';
+        $('#xpbar').style.width = (L == levelNames.length - 1 ? 100 : inL / xpPerLevel * 100) + '%';
+        const cor = Object.values(progressState.ans).filter(a => a.ok).length;
+        $('#cor').textContent = cor;
+        $('#stk').textContent = progressState.streak;
+        $('#bst').textContent = progressState.best;
+        const p = questionCount ? cor / questionCount : 0;
+        $('#ringfg').style.strokeDashoffset = 226 * (1 - p);
+        $('#ringt').textContent = Math.round(p * 100) + '%';
+        updateUnitCompletion();
+      }
+      $('#thm').onclick = () => {
+        progressState.theme = progressState.theme == 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = progressState.theme;
+        saveProgress();
+        bgCol = css('--a');
+        redrawAll();
+      };
+      $('#rst').onclick = () => {
+        if (confirm('تريد تمسح كل تقدّمك وتبدي من جديد؟')) {
+          try {
+            localStorage.removeItem('c1pro');
+          } catch (e) {}
+          location.reload();
+        }
+      };
+
+      /* ---------- hero bg ---------- */
+      const bg = $('#bg'),
+        bx = bg.getContext('2d'),
+        backgroundSymbols = '∑ π √ ∞ ∫ ℝ ℕ ℤ ℚ x² eˣ ∈ ∪ ∩ f(x) Δ ≤ aⁿ ⊂ Ø ½'.split(' ');
+      let fl = [],
+        bgCol = css('--a');
+
+      function bgInit() {
+        const r = bg.getBoundingClientRect(),
+          d = devicePixelRatio || 1;
+        bg.width = r.width * d;
+        bg.height = r.height * d;
+        bx.setTransform(d, 0, 0, d, 0, 0);
+        fl = Array.from({
+          length: Math.max(14, Math.round(r.width / 26))
+        }, () => ({
+          x: Math.random() * r.width,
+          y: Math.random() * r.height,
+          s: 13 + Math.random() * 24,
+          v: .12 + Math.random() * .35,
+          t: backgroundSymbols[rand(0, backgroundSymbols.length - 1)],
+          o: .12 + Math.random() * .3,
+          r: Math.random() * 6
+        }));
+      }
+
+      function bgDraw() {
+        const w = bg.clientWidth,
+          h = bg.clientHeight;
+        bx.clearRect(0, 0, w, h);
+        fl.forEach(p => {
+          if (!prefersReducedMotion) {
+            p.y -= p.v;
+            p.r += .004;
+          }
+          if (p.y < -30) {
+            p.y = h + 30;
+            p.x = Math.random() * w;
+          }
+          bx.save();
+          bx.globalAlpha = p.o;
+          bx.fillStyle = bgCol;
+          bx.font = p.s + 'px serif';
+          bx.translate(p.x, p.y);
+          bx.rotate(Math.sin(p.r) * .35);
+          bx.fillText(p.t, 0, 0);
+          bx.restore();
+        });
+        if (!prefersReducedMotion) requestAnimationFrame(bgDraw);
+      }
+      bgInit();
+      bgDraw();
+      addEventListener('resize', () => {
+        bgInit();
+        redrawAll();
+      });
+
+      /* ---------- nav ---------- */
+      const UNITS = [
+        ['u1', '🔢', 'الأعداد'],
+        ['u2', '⭕', 'المجموعات'],
+        ['u3', '⚙️', 'الدالة'],
+        ['u4', '📈', 'الرسم'],
+        ['u5', '⚡', 'الأسس'],
+        ['u6', '📝', 'الواجب'],
+        ['u7', '🏆', 'التحدي']
+      ];
+      let activeUnit = 'u1';
+      UNITS.forEach(([id, ic, t]) => {
+        const b = el('button', '', `<span>${ic}</span>${t}`);
+        b.dataset.id = id;
+        b.onclick = () => showUnit(id);
+        $('#nav').appendChild(b);
+      });
+      $$('section').forEach((s, i) => {
+        const p = el('div', 'pn');
+        const pv = el('button', 'btn ghost', '⟶ ' + (UNITS[i - 1] ? UNITS[i - 1][2] : ''));
+        const nx = el('button', 'btn', 'التالي: ' + (UNITS[i + 1] ? UNITS[i + 1][2] : '') + ' ⟵');
+        pv.disabled = i == 0;
+        nx.disabled = i == UNITS.length - 1;
+        pv.onclick = () => showUnit(UNITS[i - 1][0], 1);
+        nx.onclick = () => showUnit(UNITS[i + 1][0], 1);
+        p.append(pv, nx);
+        s.appendChild(p);
+      });
+
+      function showUnit(id, top) {
+        activeUnit = id;
+        $$('section').forEach(s => s.classList.toggle('on', s.id == id));
+        $$('#nav button').forEach(b => {
+          b.classList.toggle('on', b.dataset.id == id);
+          if (b.dataset.id == id) b.scrollIntoView({
+            inline: 'center',
+            block: 'nearest',
+            behavior: 'smooth'
+          });
+        });
+        if (top) scrollTo({
+          top: $('nav').offsetTop,
+          behavior: 'smooth'
+        });
+        requestAnimationFrame(redrawAll);
+        try {
+          history.replaceState(null, '', '#' + id);
+        } catch (e) {}
+      }
+
+      function updateUnitCompletion() {
+        const d = {};
+        ['q1', 'q2', 'q3', 'q4', 'q5'].forEach((q, i) => {
+          const n = (questionBank[q] || []).length;
+          d['u' + (i + 1)] = n && questionBank[q].every((_, j) => progressState.ans[q + j] && progressState.ans[q + j].ok);
+        });
+        d.u6 = homeworkProblems.every((_, i) => progressState.hw[i]);
+        d.u7 = progressState.best >= 10;
+        $$('#nav button').forEach(b => b.classList.toggle('done', !!d[b.dataset.id]));
+      }
+
+      /* ---------- quiz engine ---------- */
+      const questionBank = {
+        q1: [{
+          q: 'أي مجموعة تضم الصفر والأعداد السالبة؟',
+          o: ['ℕ', 'ℤ', '𝕀'],
+          a: 1,
+          ex: 'ℤ = {…,−2,−1,0,1,2,…}'
+        }, {
+          q: 'أي عدد من هذولة غير نسبي؟',
+          o: ['0.75', '−3', '√2', '√9'],
+          a: 2,
+          ex: '√2 = 1.41421356… كسره العشري لا ينتهي ولا يتكرر. أما √9 = 3 فهو طبيعي!'
+        }, {
+          q: 'العدد 0.75 ينتمي إلى:',
+          o: ['ℚ و ℝ', 'ℤ', '𝕀'],
+          a: 0,
+          ex: '0.75 = 3/4 فهو نسبي، وكل نسبي حقيقي.'
+        }, {
+          q: 'العدد 0.333… (3 متكررة) هو:',
+          o: ['غير نسبي', 'نسبي', 'صحيح'],
+          a: 1,
+          ex: 'لأنه يتكرر: 0.333… = 1/3.'
+        }, {
+          q: 'أي عبارة صحيحة؟',
+          o: ['كل عدد حقيقي هو نسبي', 'كل عدد صحيح هو نسبي', 'كل نسبي هو صحيح'],
+          a: 1,
+          ex: 'أي صحيح n ينكتب n/1، فهو نسبي. ℤ ⊂ ℚ.'
+        }],
+        q2: [{
+          q: 'إذا A={1,2,3} و B={3,4,5} فإن A ∩ B =',
+          o: ['{3}', '{1,2,3,4,5}', 'Ø'],
+          a: 0,
+          ex: 'التقاطع = العناصر المشتركة فقط.'
+        }, {
+          q: 'الرمز ∉ يعني:',
+          o: ['ينتمي إلى', 'لا ينتمي إلى', 'مجموعة جزئية'],
+          a: 1,
+          ex: 'مثال: 4 ∉ {1,2,3}.'
+        }, {
+          q: '{x | x عدد زوجي أقل من 10} =',
+          o: ['{2,4,6,8}', '{2,4,6,8,10}', '{1,3,5,7,9}'],
+          a: 0,
+          ex: '«أقل من 10» يعني 10 نفسها ما تدخل.'
+        }, {
+          q: 'إذا A={1,2,3} و B={3,4,5} فإن A − B =',
+          o: ['{4,5}', '{1,2}', '{3}'],
+          a: 1,
+          ex: 'A − B = عناصر A اللي مو موجودة بـ B.'
+        }, {
+          q: 'كم عنصر بالمجموعة الخالية Ø؟',
+          o: ['1', '0', 'غير منتهي'],
+          a: 1,
+          ex: 'Ø = { } ما بيها ولا عنصر.'
+        }],
+        q3: [{
+          q: 'إذا f(x)=2x+1 فإن f(3)=',
+          o: ['6', '7', '9'],
+          a: 1,
+          ex: '2(3)+1 = 7'
+        }, {
+          q: 'متى تكون العلاقة دالة؟',
+          o: ['لكل x أكثر من y', 'لكل x قيمة y واحدة فقط', 'لكل y قيمة x واحدة'],
+          a: 1,
+          ex: 'هذا شرط الدالة: مخرج واحد لكل مدخل.'
+        }, {
+          q: 'مجموعة المخرجات الفعلية تسمى:',
+          o: ['Domain', 'Codomain', 'Range'],
+          a: 2,
+          ex: 'Range = المدى، أما Codomain فهي المجموعة B كاملة.'
+        }, {
+          q: 'إذا f(x)=x² فإن f(−3)=',
+          o: ['−9', '9', '6'],
+          a: 1,
+          ex: '(−3)² = (−3)(−3) = 9'
+        }],
+        q4: [{
+          q: 'الدالة f(x)=1/x غير معرّفة عند:',
+          o: ['x=1', 'x=0', 'x=−1'],
+          a: 1,
+          ex: 'القسمة على صفر غير ممكنة.'
+        }, {
+          q: 'f(x)=√x معرّفة فقط عندما:',
+          o: ['x ≥ 0', 'x ≤ 0', 'كل x'],
+          a: 0,
+          ex: 'لا يوجد جذر تربيعي حقيقي لعدد سالب.'
+        }, {
+          q: 'رأس القطع y = x² هو:',
+          o: ['(0,1)', '(1,0)', '(0,0)'],
+          a: 2,
+          ex: 'أقل قيمة للدالة عند x=0 وتساوي 0.'
+        }, {
+          q: 'f(x)=−4x+2 تقطع محور x عند:',
+          o: ['x=1/2', 'x=2', 'x=−2'],
+          a: 0,
+          ex: '−4x+2=0 ⇒ x=1/2'
+        }, {
+          q: 'رسم y = (x−2)² هو رسم y = x² مزحوف:',
+          o: ['2 لليمين', '2 لليسار', '2 للأعلى'],
+          a: 0,
+          ex: 'f(x−h) تزحف الرسم h وحدة لليمين.'
+        }],
+        q5: [{
+          q: '(2³)²·2⁻¹ / 2⁴ =',
+          o: ['2', '4', '1/2'],
+          a: 0,
+          ex: '2⁶·2⁻¹/2⁴ = 2⁶⁻¹⁻⁴ = 2¹ = 2'
+        }, {
+          q: '16^(3/4) =',
+          o: ['12', '8', '4'],
+          a: 1,
+          ex: '(⁴√16)³ = 2³ = 8'
+        }, {
+          q: 'حل المعادلة 4^(x+1) = 8^(x−1):',
+          o: ['x=5', 'x=1', 'x=−5'],
+          a: 0,
+          ex: '2^(2x+2)=2^(3x−3) ⇒ 2x+2 = 3x−3 ⇒ x = 5'
+        }, {
+          q: 'a⁰ = (a ≠ 0)',
+          o: ['0', 'a', '1'],
+          a: 2,
+          ex: 'أي عدد غير الصفر أسّه صفر = 1.'
+        }, {
+          q: '2⁻³ =',
+          o: ['−8', '1/8', '−6'],
+          a: 1,
+          ex: '2⁻³ = 1/2³ = 1/8 — الأس السالب ما يخلي العدد سالب!'
+        }]
+      };
+      questionCount = Object.values(questionBank).flat().length;
+
+      function renderQuiz(id) {
+        const root = $('#' + id);
+        questionBank[id].forEach((it, qi) => {
+          const key = id + qi;
+          const d = el('div', 'q', `<div class="qn">${qi + 1}</div><p>${isolateMathText(it.q)}</p>`);
+          const os = el('div', 'opts');
+          const fb = el('div', 'fb');
+          d.append(os, fb);
+          root.appendChild(d);
+          function build() {
+            os.innerHTML = '';
+            fb.className = 'fb';
+            it.o.forEach((o, i) => {
+              const b = el('button', 'opt', `<span class="L">${'أبجد'[i]}</span><span>${isolateMathText(o)}</span>`);
+              b.onclick = () => pick(i, b);
+              os.appendChild(b);
+            });
+          }
+          function show(i, ok) {
+            const bs = $$('.opt', os);
+            bs.forEach(x => x.disabled = true);
+            bs[i].classList.add(ok ? 'ok' : 'no');
+            bs[it.a].classList.add('ok');
+            fb.innerHTML = (ok ? '<b>✔ صحيح!</b> ' : '<b>✘ مو هذا.</b> ') + isolateMathText(it.ex);
+            if (!ok) {
+              const r = el('button', 'retry', 'حاول مرة ثانية');
+              r.onclick = build;
+              fb.appendChild(r);
+            }
+            fb.classList.add('show', ok ? 'g' : 'r');
+          }
+          function pick(i, b) {
+            const ok = i == it.a,
+              prev = progressState.ans[key];
+            show(i, ok);
+            if (ok) {
+              if (!prev || !prev.ok) {
+                progressState.ans[key] = {
+                  ok: true,
+                  i
+                };
+                good(b, prev ? 5 : 10);
+              }
+            } else {
+              if (!prev) progressState.ans[key] = {
+                ok: false,
+                i
+              };
+              bad();
+            }
+            saveProgress();
+            updateProgressDisplay();
+          }
+          build();
+          const p = progressState.ans[key];
+          if (p && p.ok) show(it.a, true);
+        });
+      }
+      Object.keys(questionBank).forEach(renderQuiz);
+
+      /* ---------- plot helper ---------- */
+
+      function createPlot(cv, yr = [-5, 5], xfix) {
+        const ctx = cv.getContext('2d');
+        cv.dir = 'ltr';
+        const P = {
+          cv,
+          ctx,
+          w: 0,
+          h: 0,
+          win: [-6, 6, yr[0], yr[1]]
+        };
+        P.fit = () => {
+          const r = cv.getBoundingClientRect();
+          if (!r.width) return false;
+          const d = devicePixelRatio || 1;
+          P.w = r.width;
+          P.h = r.height;
+          cv.width = r.width * d;
+          cv.height = r.height * d;
+          ctx.setTransform(d, 0, 0, d, 0, 0);
+          ctx.direction = 'ltr';
+          if (xfix) P.win = [xfix[0], xfix[1], yr[0], yr[1]];else {
+            const half = (yr[1] - yr[0]) * P.w / P.h / 2;
+            P.win = [-half, half, yr[0], yr[1]];
+          }
+          return true;
+        };
+        P.X = x => (x - P.win[0]) / (P.win[1] - P.win[0]) * P.w;
+        P.Y = y => P.h - (y - P.win[2]) / (P.win[3] - P.win[2]) * P.h;
+        P.ix = px => P.win[0] + px / P.w * (P.win[1] - P.win[0]);
+        P.grid = () => {
+          const [x0, x1, y0, y1] = P.win;
+          ctx.clearRect(0, 0, P.w, P.h);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = css('--line');
+          ctx.fillStyle = css('--mut');
+          ctx.font = '11px Tajawal,sans-serif';
+          const sx = x1 - x0 > 30 ? 5 : x1 - x0 > 16 ? 2 : 1;
+          for (let i = Math.ceil(x0); i <= x1; i++) {
+            if (i % sx) continue;
+            ctx.beginPath();
+            ctx.moveTo(P.X(i), 0);
+            ctx.lineTo(P.X(i), P.h);
+            ctx.stroke();
+            if (i) ctx.fillText(formatNumber(i), P.X(i) + 3, Math.min(P.h - 4, Math.max(12, P.Y(0) + 13)));
+          }
+          for (let j = Math.ceil(y0); j <= y1; j++) {
+            ctx.beginPath();
+            ctx.moveTo(0, P.Y(j));
+            ctx.lineTo(P.w, P.Y(j));
+            ctx.stroke();
+            if (j) ctx.fillText(formatNumber(j), Math.min(P.w - 16, Math.max(3, P.X(0) + 4)), P.Y(j) - 3);
+          }
+          ctx.strokeStyle = css('--mut');
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(0, P.Y(0));
+          ctx.lineTo(P.w, P.Y(0));
+          ctx.moveTo(P.X(0), 0);
+          ctx.lineTo(P.X(0), P.h);
+          ctx.stroke();
+        };
+        P.curve = (f, col, lw = 3, a = P.win[0], b = P.win[1], glow, dash) => {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = lw;
+          ctx.lineJoin = ctx.lineCap = 'round';
+          if (dash) ctx.setLineDash(dash);
+          if (glow && !prefersReducedMotion) {
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 10;
+          }
+          ctx.beginPath();
+          let pen = false,
+            last = null;
+          const st = (P.win[1] - P.win[0]) / P.w / 1.5,
+            H = P.win[3] - P.win[2];
+          for (let x = a; x <= b + 1e-9; x += st) {
+            const y = f(x);
+            if (!isFinite(y) || Math.abs(y) > 60 || last !== null && Math.abs(y - last) > H) {
+              pen = false;
+              last = isFinite(y) ? y : null;
+              continue;
+            }
+            if (!pen) {
+              ctx.moveTo(P.X(x), P.Y(y));
+              pen = true;
+            } else ctx.lineTo(P.X(x), P.Y(y));
+            last = y;
+          }
+          ctx.stroke();
+          ctx.restore();
+        };
+        P.param = (g, t0, t1, col, lw = 3, glow) => {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = lw;
+          ctx.lineJoin = ctx.lineCap = 'round';
+          if (glow && !prefersReducedMotion) {
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 10;
+          }
+          ctx.beginPath();
+          for (let i = 0; i <= 400; i++) {
+            const t = t0 + (t1 - t0) * i / 400,
+              [x, y] = g(t);
+            i ? ctx.lineTo(P.X(x), P.Y(y)) : ctx.moveTo(P.X(x), P.Y(y));
+          }
+          ctx.stroke();
+          ctx.restore();
+        };
+        P.dot = (x, y, col, r = 6) => {
+          ctx.save();
+          ctx.fillStyle = col;
+          ctx.strokeStyle = css('--bg');
+          ctx.lineWidth = 2;
+          if (!prefersReducedMotion) {
+            ctx.shadowColor = col;
+            ctx.shadowBlur = 12;
+          }
+          ctx.beginPath();
+          ctx.arc(P.X(x), P.Y(y), r, 0, 7);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        };
+        P.hole = (x, y, col) => {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.fillStyle = css('--bg');
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(P.X(x), P.Y(y), 5, 0, 7);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        };
+        P.vline = (x, col, dash = [6, 5]) => {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2;
+          ctx.setLineDash(dash);
+          ctx.beginPath();
+          ctx.moveTo(P.X(x), 0);
+          ctx.lineTo(P.X(x), P.h);
+          ctx.stroke();
+          ctx.restore();
+        };
+        P.hline = (y, col, dash = [6, 5]) => {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash(dash);
+          ctx.beginPath();
+          ctx.moveTo(0, P.Y(y));
+          ctx.lineTo(P.w, P.Y(y));
+          ctx.stroke();
+          ctx.restore();
+        };
+        return P;
+      }
+      const redrawers = {};
+
+      function redrawAll() {
+        (redrawers[activeUnit] || []).forEach(f => f());
+      }
+
+      /* =============== U1 =============== */
+      $$('.flip').forEach(f => f.onclick = () => {
+        f.classList.toggle('on');
+        soundEffects.pop();
+      });
+      const numberExamples = [{
+        t: '7',
+        v: 7,
+        s: 'NZQR',
+        w: '7 عدد عدّ ⇒ طبيعي، وبالتالي صحيح ونسبي وحقيقي'
+      }, {
+        t: '0',
+        v: 0,
+        s: 'ZQR',
+        w: 'الصفر صحيح لكنه مو طبيعي (ℕ تبدأ من 1)'
+      }, {
+        t: '−4',
+        v: -4,
+        s: 'ZQR',
+        w: 'عدد سالب بدون كسور ⇒ صحيح'
+      }, {
+        t: '3/4',
+        v: .75,
+        s: 'QR',
+        w: 'كسر a/b ⇒ نسبي'
+      }, {
+        t: '−2.5',
+        v: -2.5,
+        s: 'QR',
+        w: '−2.5 = −5/2 ⇒ نسبي'
+      }, {
+        t: '0.333…',
+        v: 1 / 3,
+        s: 'QR',
+        w: 'متكرر ⇒ 1/3 ⇒ نسبي'
+      }, {
+        t: '√9',
+        v: 3,
+        s: 'NZQR',
+        w: 'خدعة! √9 = 3 ⇒ طبيعي'
+      }, {
+        t: '√2',
+        v: Math.SQRT2,
+        s: 'IR',
+        w: '1.41421… لا ينتهي ولا يتكرر ⇒ غير نسبي'
+      }, {
+        t: 'π',
+        v: Math.PI,
+        s: 'IR',
+        w: '3.14159… ⇒ غير نسبي'
+      }, {
+        t: '−√5',
+        v: -Math.sqrt(5),
+        s: 'IR',
+        w: '−2.2360… ⇒ غير نسبي'
+      }];
+      const POS = {
+        N: [140, 186],
+        Z: [140, 96],
+        Q: [140, 48],
+        I: [298, 140]
+      };
+      const tk = $('#nlticks');
+      for (let i = -5; i <= 5; i++) {
+        const x = 180 + i * 32;
+        tk.innerHTML += `<line x1="${x}" y1="24" x2="${x}" y2="36" stroke-width="2"/><text x="${x}" y="54" text-anchor="middle">${i < 0 ? '−' + -i : i}</text>`;
+      }
+      numberExamples.forEach((n, i) => {
+        const b = el('button', 'chip', n.t);
+        b.onclick = () => {
+          $$('#nchips .chip').forEach(c => c.classList.remove('on'));
+          b.classList.add('on');
+          soundEffects.pop();
+          ['N', 'Z', 'Q', 'I', 'R'].forEach(k => {
+            $('#r' + k).classList.toggle('hit', n.s.includes(k));
+            $('#l' + k).classList.toggle('hit', n.s.includes(k));
+          });
+          const k = n.s.includes('N') ? 'N' : n.s.includes('Z') ? 'Z' : n.s.includes('Q') ? 'Q' : 'I';
+          $('#ndot').style.transform = `translate(${POS[k][0]}px,${POS[k][1]}px)`;
+          $('#nlp').style.transform = `translate(${180 + Math.max(-5.4, Math.min(5.4, n.v)) * 32}px,0)`;
+          const nm = {
+            N: 'ℕ',
+            Z: 'ℤ',
+            Q: 'ℚ',
+            I: '𝕀',
+            R: 'ℝ'
+          };
+          $('#ntxt').innerHTML = `<span class="ltr">${n.t} ∈ ${[...n.s].map(c => nm[c]).join(' , ')}</span><br><small style="color:var(--mut);font-weight:500">${isolateMathText(n.w)}</small>`;
+        };
+        $('#nchips').appendChild(b);
+        if (i == 0) setTimeout(() => b.click(), 300);
+      });
+      $('#ndot').style.transform = 'translate(140px,186px)';
+      $('#nlp').style.transform = 'translate(180px,0)';
+      // sort game
+      const BINS = [
+        ['ℕ طبيعي', '{1,2,3,…}'],
+        ['ℤ صحيح', 'صحيح بس مو طبيعي'],
+        ['ℚ نسبي', 'كسر بس مو صحيح'],
+        ['𝕀 غير نسبي', 'لا ينتهي ولا يتكرر']
+      ];
+      const sortingNumbers = [
+        ['12', 0],
+        ['√16', 0],
+        ['100', 0],
+        ['5', 0],
+        ['−5', 1],
+        ['0', 1],
+        ['−1', 1],
+        ['−8/2', 1],
+        ['2/3', 2],
+        ['−0.4', 2],
+        ['1.25', 2],
+        ['0.1212…', 2],
+        ['22/7', 2],
+        ['√3', 3],
+        ['π', 3],
+        ['e', 3],
+        ['√5', 3],
+        ['−√7', 3]
+      ];
+      const sortingExplanations = ['عدد عدّ موجب ⇒ ℕ', 'صحيح (موجب/سالب/صفر) بدون كسر', 'ينكتب كسر a/b وما هو صحيح', 'جذر مو كامل أو π أو e ⇒ لا ينتهي ولا يتكرر'];
+      let selectedToken = null;
+      $('#bins').innerHTML = BINS.map((b, i) => `<button class="bin" data-b="${i}"><h4>${b[0]}</h4><small>${b[1]}</small><div class="in"></div></button>`).join('');
+
+      function sortRound() {
+        $('#pool').innerHTML = '';
+        $$('.bin .in').forEach(x => x.innerHTML = '');
+        $('#sortmsg').textContent = '';
+        selectedToken = null;
+        const pick = [...shuffle(sortingNumbers.filter(x => x[1] == 0)).slice(0, 2), ...shuffle(sortingNumbers.filter(x => x[1] == 1)).slice(0, 2), ...shuffle(sortingNumbers.filter(x => x[1] == 2)).slice(0, 2), ...shuffle(sortingNumbers.filter(x => x[1] == 3)).slice(0, 2)];
+        shuffle(pick).forEach(([t, b], i) => {
+          const e = el('button', 'tok', t);
+          e.dataset.b = b;
+          e.style.animation = `pop .4s ${i * .05}s both`;
+          e.onclick = () => {
+            if (e.classList.contains('placed')) return;
+            $$('.tok.sel').forEach(x => x.classList.remove('sel'));
+            e.classList.add('sel');
+            selectedToken = e;
+            soundEffects.pop();
+            $$('.bin').forEach(x => x.classList.add('hot'));
+            setTimeout(() => $$('.bin').forEach(x => x.classList.remove('hot')), 600);
+          };
+          $('#pool').appendChild(e);
+        });
+      }
+
+      function fly(e, target) {
+        const a = e.getBoundingClientRect();
+        target.appendChild(e);
+        const b = e.getBoundingClientRect();
+        if (!prefersReducedMotion) e.animate([{
+          transform: `translate(${a.left - b.left}px,${a.top - b.top}px) scale(1.1)`
+        }, {
+          transform: 'none'
+        }], {
+          duration: 550,
+          easing: 'cubic-bezier(.3,1.3,.5,1)'
+        });
+      }
+      $$('.bin').forEach(bn => bn.onclick = () => {
+        if (!selectedToken) {
+          toast('اختار عدد أول 👆');
+          return;
+        }
+        const e = selectedToken;
+        if (e.dataset.b == bn.dataset.b) {
+          e.classList.remove('sel');
+          e.classList.add('placed');
+          fly(e, $('.in', bn));
+          selectedToken = null;
+          good(e, 3);
+          if (!$$('#pool .tok').length) {
+            $('#sortmsg').textContent = '🎉 خلّصت الجولة!';
+            confetti(90);
+          }
+        } else {
+          e.classList.remove('wrong');
+          void e.offsetWidth;
+          e.classList.add('wrong');
+          bad();
+          $('#sortmsg').innerHTML = '✘ ' + isolateMathText(e.textContent) + ': ' + isolateMathText(sortingExplanations[e.dataset.b]);
+        }
+      });
+      $('#sortnew').onclick = sortRound;
+      sortRound();
+
+      /* =============== U2 =============== */
+      let setOperation = 'u';
+      const SL = {
+        a: [[88, 78], [88, 142], [62, 110], [108, 110], [105, 60], [105, 160], [72, 170], [72, 50]],
+        i: [[180, 110], [180, 72], [180, 148], [163, 91], [197, 129], [163, 129], [197, 91]]
+      };
+      SL.b = SL.a.map(([x, y]) => [360 - x, y]);
+      const parseSetElements = s => [...new Set(s.split(/[,،\s]+/).map(x => x.trim().replace(/−/g, '-')).filter(Boolean))].slice(0, 8);
+
+      function drawVennDiagram(rebuild) {
+        const A = parseSetElements($('#inA').value),
+          B = parseSetElements($('#inB').value);
+        const I = A.filter(x => B.includes(x)),
+          oA = A.filter(x => !B.includes(x)),
+          oB = B.filter(x => !A.includes(x));
+        const res = {
+          u: [...A, ...oB],
+          i: I,
+          ab: oA,
+          ba: oB
+        }[setOperation];
+        const g = $('#tks');
+        if (rebuild) {
+          g.innerHTML = '';
+          [[oA, 'a'], [I, 'i'], [oB, 'b']].forEach(([L, r]) => L.forEach((v, j) => {
+            const p = SL[r][j % SL[r].length];
+            const t = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            t.setAttribute('class', 'tk');
+            t.dataset.v = v;
+            t.style.transform = `translate(${p[0]}px,${p[1]}px) scale(0)`;
+            t.innerHTML = `<circle r="15"/><text>${v.replace('-', '−')}</text>`;
+            g.appendChild(t);
+            setTimeout(() => t.style.transform = `translate(${p[0]}px,${p[1]}px)`, 40 + 60 * j);
+          }));
+        }
+        $$('.tk', g).forEach(t => {
+          t.classList.toggle('on', res.includes(t.dataset.v));
+          t.classList.toggle('off', !res.includes(t.dataset.v));
+        });
+        $('#vrA').classList.toggle('on', setOperation == 'u' || setOperation == 'ab');
+        $('#vrI').classList.toggle('on', setOperation == 'u' || setOperation == 'i');
+        $('#vrB').classList.toggle('on', setOperation == 'u' || setOperation == 'ba');
+        const sym = {
+          u: 'A ∪ B',
+          i: 'A ∩ B',
+          ab: 'A − B',
+          ba: 'B − A'
+        }[setOperation];
+        $('#vres').innerHTML = `${sym} = ${res.length ? '{ ' + res.map((x, i) => `<span class="el" style="animation-delay:${i * .08}s">${x.replace('-', '−')}</span>`).join(' , ') + ' }' : '<span class="el">Ø</span>'}`;
+        $('#vexp').innerHTML = isolateMathText({
+          u: 'الاتحاد: كل العناصر من A و B بدون تكرار.',
+          i: 'التقاطع: العناصر المشتركة بين A و B فقط.',
+          ab: 'الفرق A − B: عناصر A اللي مو موجودة بـ B.',
+          ba: 'الفرق B − A: عناصر B اللي مو موجودة بـ A.'
+        }[setOperation] + (setOperation == 'i' && !res.length ? ' (ماكو مشترك ⇒ المجموعتان منفصلتان)' : ''));
+        newSetStatement();
+      }
+      $$('#ops .chip').forEach(b => b.onclick = () => {
+        $$('#ops .chip').forEach(c => c.classList.remove('on'));
+        b.classList.add('on');
+        setOperation = b.dataset.op;
+        soundEffects.pop();
+        drawVennDiagram();
+      });
+      ['#inA', '#inB'].forEach(s => $(s).addEventListener('input', () => drawVennDiagram(true)));
+      let stT = null;
+
+      function newSetStatement() {
+        const A = parseSetElements($('#inA').value),
+          B = parseSetElements($('#inB').value);
+        const all = [...new Set([...A, ...B])];
+        const cand = [...all, String(rand(6, 9))];
+        const e = cand[rand(0, cand.length - 1)];
+        const t = rand(0, 4);
+        let txt, ans;
+        const fmt = L => '{' + L.map(x => x.replace('-', '−')).join(',') + '}',
+          E = e.replace('-', '−');
+        if (t == 0) {
+          txt = `${E} ∈ A`;
+          ans = A.includes(e);
+        } else if (t == 1) {
+          txt = `${E} ∉ B`;
+          ans = !B.includes(e);
+        } else if (t == 2) {
+          txt = `${E} ∈ A ∩ B`;
+          ans = A.includes(e) && B.includes(e);
+        } else if (t == 3) {
+          const sub = shuffle(A).slice(0, Math.min(2, A.length));
+          const add = rand(0, 1) ? [] : [String(rand(6, 9))];
+          const L = [...sub, ...add];
+          txt = `${fmt(L)} ⊂ A`;
+          ans = L.every(x => A.includes(x));
+        } else {
+          txt = `${E} ∈ A ∪ B`;
+          ans = all.includes(e);
+        }
+        stT = ans;
+        $('#stmt').textContent = txt;
+        $('#stmt').style.animation = 'none';
+        void $('#stmt').offsetWidth;
+        $('#stmt').style.animation = 'pop .4s';
+        $('#tfmsg').textContent = '';
+      }
+
+      function tf(v, b) {
+        if (stT === null) return;
+        if (v === stT) {
+          $('#tfmsg').innerHTML = '<b style="color:var(--ok)">✔ صح!</b>';
+          good(b, 3);
+        } else {
+          $('#tfmsg').innerHTML = '<b style="color:var(--bad)">✘ الجواب: ' + (stT ? 'صح' : 'خطأ') + '</b>';
+          bad();
+        }
+        stT = null;
+        setTimeout(newSetStatement, 1100);
+      }
+      $('#tfT').onclick = e => tf(true, e.currentTarget);
+      $('#tfF').onclick = e => tf(false, e.currentTarget);
+      drawVennDiagram(true);
+      const isPrime = n => {
+        if (n < 2) return false;
+        for (let i = 2; i * i <= n; i++) if (n % i == 0) return false;
+        return true;
+      };
+
+      function renderSetBuilder() {
+        const c = $('#sbc').value,
+          n = +$('#sbn').value;
+        $('#sbnv').textContent = n;
+        const f = {
+          e: x => x % 2 == 0,
+          o: x => x % 2 == 1,
+          p: isPrime,
+          s: x => Number.isInteger(Math.sqrt(x)),
+          t: x => x % 3 == 0
+        }[c];
+        const L = [];
+        for (let x = 1; x < n; x++) if (f(x)) L.push(x);
+        $('#sbout').innerHTML = '{ ' + L.map((x, i) => `<span style="animation-delay:${i * .04}s">${x}</span>`).join('') + ' }';
+        $('#sbinfo').textContent = `عدد العناصر = ${L.length} — مجموعة منتهية (Finite). لو شلنا الشرط «أقل من» تصير غير منتهية.`;
+      }
+      $('#sbc').onchange = renderSetBuilder;
+      $('#sbn').oninput = renderSetBuilder;
+      renderSetBuilder();
+
+      /* =============== U3 =============== */
+      const machineFunctions = {
+        '2x + 1': x => 2 * x + 1,
+        'x²': x => x * x,
+        '3 − x': x => 3 - x,
+        '|x|': Math.abs,
+        'x² − 1': x => x * x - 1
+      };
+      let mf = '2x + 1',
+        mhist = [];
+      Object.keys(machineFunctions).forEach((k, i) => {
+        const b = el('button', 'chip' + (i ? '' : ' on'), k);
+        b.onclick = () => {
+          $$('#mfns .chip').forEach(c => c.classList.remove('on'));
+          b.classList.add('on');
+          mf = k;
+          $('#mlab').textContent = k;
+          mhist = [];
+          $('#mhist').innerHTML = '';
+          drawMachinePlot();
+        };
+        $('#mfns').appendChild(b);
+      });
+      $('#mx').oninput = () => $('#mxv').textContent = formatNumber(+$('#mx').value);
+      let mbusy = false;
+      $('#mrun').onclick = () => {
+        if (mbusy) return;
+        mbusy = true;
+        const x = +$('#mx').value,
+          y = machineFunctions[mf](x),
+          M = $('#mach'),
+          W = M.clientWidth;
+        soundEffects.whir();
+        const bi = el('div', 'ball', formatNumber(x));
+        bi.style.left = '0px';
+        M.appendChild(bi);
+        const d = prefersReducedMotion ? 10 : 700;
+        bi.animate([{
+          transform: 'translateX(0) scale(1)'
+        }, {
+          transform: `translateX(${W / 2 - 28}px) scale(.3)`,
+          opacity: .2
+        }], {
+          duration: d,
+          easing: 'ease-in',
+          fill: 'forwards'
+        });
+        setTimeout(() => {
+          bi.remove();
+          $('#mbox').classList.add('work');
+          setTimeout(() => {
+            $('#mbox').classList.remove('work');
+            const bo = el('div', 'ball out', formatNumber(y));
+            bo.style.left = W / 2 - 28 + 'px';
+            M.appendChild(bo);
+            bo.animate([{
+              transform: 'translateX(0) scale(.3)',
+              opacity: .2
+            }, {
+              transform: `translateX(${W / 2 - 40}px) scale(1.15)`,
+              offset: .8
+            }, {
+              transform: `translateX(${W / 2 - 40}px) scale(1)`
+            }], {
+              duration: d,
+              easing: 'ease-out',
+              fill: 'forwards'
+            });
+            soundEffects.ok();
+            setTimeout(() => {
+              bo.remove();
+              mbusy = false;
+              if (!mhist.some(p => p[0] == x)) {
+                mhist.push([x, y]);
+                $('#mhist').appendChild(el('span', '', `(${formatNumber(x)} , ${formatNumber(y)})`));
+                drawMachinePlot(true);
+              }
+            }, d + 500);
+          }, prefersReducedMotion ? 10 : 900);
+        }, d);
+      };
+      $('#mclr').onclick = () => {
+        mhist = [];
+        $('#mhist').innerHTML = '';
+        drawMachinePlot();
+      };
+      const MP = createPlot($('#mplot'), [-3, 12]);
+
+      function drawMachinePlot(last) {
+        if (!MP.fit()) return;
+        MP.grid();
+        MP.curve(machineFunctions[mf], css('--line'), 2, MP.win[0], MP.win[1], false, [5, 5]);
+        mhist.forEach(([x, y], i) => MP.dot(x, y, i == mhist.length - 1 && last ? css('--b') : css('--a'), i == mhist.length - 1 && last ? 8 : 6));
+      }
+      // secret
+      const SEC = [
+        ['x + 3', x => x + 3],
+        ['2x', x => 2 * x],
+        ['x²', x => x * x],
+        ['3x − 1', x => 3 * x - 1],
+        ['5 − x', x => 5 - x],
+        ['x² + 1', x => x * x + 1],
+        ['2x + 2', x => 2 * x + 2],
+        ['|x| + 1', x => Math.abs(x) + 1]
+      ];
+      let sec, stries;
+
+      function newSecretMachine() {
+        sec = SEC[rand(0, SEC.length - 1)];
+        stries = 0;
+        $('#shist').innerHTML = '';
+        $('#smsg').textContent = 'جرّب 2 أو 3 قيم قبل لا تختار 😉';
+        const opts = shuffle([sec, ...shuffle(SEC.filter(s => s !== sec)).slice(0, 3)]);
+        $('#sopts').innerHTML = '';
+        opts.forEach(o => {
+          const b = el('button', 'opt', `<span class="ltr">f(x) = ${o[0]}</span>`);
+          b.onclick = () => {
+            if (!stries) {
+              toast('جرّب قيمة وحدة على الأقل!');
+              return;
+            }
+            $$('#sopts .opt').forEach(x => x.disabled = true);
+            if (o === sec) {
+              b.classList.add('ok');
+              $('#smsg').innerHTML = '<b style="color:var(--ok)">🕵️ كشفتها! بـ ' + stries + ' محاولة</b>';
+              good(b, stries <= 2 ? 15 : 10);
+            } else {
+              b.classList.add('no');
+              $$('#sopts .opt').find(x => x.textContent.includes(sec[0])).classList.add('ok');
+              $('#smsg').innerHTML = '<b style="color:var(--bad)">✘ القاعدة كانت f(x) = ' + sec[0] + '</b>';
+              bad();
+            }
+          };
+          $('#sopts').appendChild(b);
+        });
+      }
+      $('#sx').oninput = () => $('#sxv').textContent = formatNumber(+$('#sx').value);
+      $('#stry').onclick = () => {
+        const x = +$('#sx').value;
+        stries++;
+        soundEffects.pop();
+        $('#shist').appendChild(el('span', '', `f(${formatNumber(x)}) = ${formatNumber(sec[1](x))}`));
+      };
+      $('#snew').onclick = newSecretMachine;
+      newSecretMachine();
+      // arrow diagrams
+
+      function arrows(svg, A, B, E, hl = {}, badE = []) {
+        const n = Math.max(A.length, B.length),
+          H = n * 48 + 46,
+          ya = i => 26 + H / 2 + (i - (A.length - 1) / 2) * 48 - 10,
+          yb = j => 26 + H / 2 + (j - (B.length - 1) / 2) * 48 - 10;
+        const id = svg.id;
+        let s = `<defs><marker id="m${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${css('--a')}"/></marker><marker id="b${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${css('--d')}"/></marker></defs>
+<text class="lbl" x="60" y="16">A</text><text class="lbl" x="260" y="16">B</text><ellipse cx="60" cy="${16 + H / 2}" rx="46" ry="${H / 2 - 6}"/><ellipse cx="260" cy="${16 + H / 2}" rx="46" ry="${H / 2 - 6}"/>`;
+        E.forEach(([i, j], k) => {
+          const isB = badE.includes(k);
+          s += `<path class="arr ${isB ? 'bad' : ''}" d="M78 ${ya(i)} C 160 ${ya(i)}, 160 ${yb(j)}, 240 ${yb(j)}" marker-end="url(#${isB ? 'b' : 'm'}${id})" style="animation-delay:${k * .22}s"/>`;
+        });
+        A.forEach((t, i) => s += `<g class="nd ${(hl.a || []).includes(i) ? 'hl' : ''} ${(hl.da || []).includes(i) ? 'dim' : ''}"><circle cx="60" cy="${ya(i)}" r="17"/><text x="60" y="${ya(i)}">${t}</text></g>`);
+        B.forEach((t, j) => s += `<g class="nd ${(hl.b || []).includes(j) ? 'hl' : ''} ${(hl.db || []).includes(j) ? 'dim' : ''}"><circle cx="260" cy="${yb(j)}" r="17"/><text x="260" y="${yb(j)}">${t}</text></g>`);
+        svg.setAttribute('viewBox', `0 0 320 ${H + 30}`);
+        svg.innerHTML = s;
+      }
+      const ADQ = [{
+        A: [1, 2, 3],
+        B: ['a', 'b', 'c'],
+        E: [[0, 0], [1, 1], [2, 2]],
+        f: 1,
+        w: 'كل عنصر إله سهم واحد ⇒ دالة ✔'
+      }, {
+        A: [1, 2, 3],
+        B: ['a', 'b', 'c'],
+        E: [[0, 0], [0, 1], [1, 2], [2, 2]],
+        f: 0,
+        bad: [0, 1],
+        w: 'العنصر 1 طلع منه سهمين ⇒ مو دالة ✘'
+      }, {
+        A: [1, 2, 3],
+        B: ['a', 'b', 'c'],
+        E: [[0, 1], [1, 1], [2, 1]],
+        f: 1,
+        w: 'كلهم راحوا لـ b — مسموح! المهم كل مدخل إله مخرج واحد ⇒ دالة ✔'
+      }, {
+        A: [1, 2, 3],
+        B: ['a', 'b', 'c'],
+        E: [[0, 0], [2, 2]],
+        f: 0,
+        bad: [],
+        w: 'العنصر 2 ما عنده سهم ⇒ مو دالة ✘ (لازم كل عناصر A)'
+      }, {
+        A: [1, 2, 3, 4],
+        B: ['x', 'y'],
+        E: [[0, 0], [1, 1], [2, 0], [3, 1]],
+        f: 1,
+        w: '4 عناصر و 2 مخرجات، كل واحد سهم واحد ⇒ دالة ✔'
+      }, {
+        A: ['−1', '0', '1'],
+        B: [0, 1],
+        E: [[0, 1], [1, 0], [2, 1]],
+        f: 1,
+        w: 'هاي f(x)=x² على {−1,0,1} ⇒ دالة ✔'
+      }];
+      let adi = 0,
+        adAns = false;
+
+      function showArrowQuestion() {
+        const q = ADQ[adi];
+        arrows($('#adq'), q.A, q.B, q.E);
+        $('#admsg').textContent = '';
+        adAns = false;
+        $('#adc').textContent = `${adi + 1} / ${ADQ.length}`;
+        ['#adY', '#adN'].forEach(s => $(s).disabled = false);
+      }
+
+      function answerArrowQuestion(v, b) {
+        if (adAns) return;
+        adAns = true;
+        const q = ADQ[adi];
+        const ok = v == q.f;
+        if (q.bad) arrows($('#adq'), q.A, q.B, q.E, q.bad.length ? {} : {
+          a: [1]
+        }, q.bad);
+        $('#admsg').innerHTML = `<span style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✔ صح! ' : '✘ لا. '}${isolateMathText(q.w)}</span>`;
+        ok ? good(b, 5) : bad();
+      }
+      $('#adY').onclick = e => answerArrowQuestion(1, e.currentTarget);
+      $('#adN').onclick = e => answerArrowQuestion(0, e.currentTarget);
+      $('#adnext').onclick = () => {
+        adi = (adi + 1) % ADQ.length;
+        showArrowQuestion();
+      };
+      const DA = [1, 2, 3, 4],
+        DB = [1, 4, 9, 16, 25],
+        DE = [[0, 0], [1, 1], [2, 2], [3, 3]];
+
+      function showMappingTerm(m) {
+        const hl = m == 'd' ? {
+          a: [0, 1, 2, 3],
+          db: [0, 1, 2, 3, 4]
+        } : m == 'c' ? {
+          b: [0, 1, 2, 3, 4],
+          da: [0, 1, 2, 3]
+        } : m == 'r' ? {
+          b: [0, 1, 2, 3],
+          da: [0, 1, 2, 3],
+          db: [4]
+        } : {};
+        arrows($('#addr'), DA, DB, DE, hl);
+        $('#drtxt').innerHTML = {
+          d: 'Domain = A = {1, 2, 3, 4} — كل المدخلات',
+          c: 'Codomain = B = {1, 4, 9, 16, 25} — المجموعة اللي نطلع إلها كاملة',
+          r: 'Range = {1, 4, 9, 16} — المخرجات الفعلية فقط (25 ما وصلها سهم!)'
+        }[m] || 'دوس على مصطلح 👆';
+      }
+      $$('[data-dr]').forEach(b => b.onclick = () => {
+        $$('[data-dr]').forEach(c => c.classList.remove('on'));
+        b.classList.add('on');
+        soundEffects.pop();
+        showMappingTerm(b.dataset.dr);
+      });
+      redrawers.u3 = [drawMachinePlot, showArrowQuestion, () => showMappingTerm(($('[data-dr].on') || {}).dataset?.dr)];
+
+      /* =============== U4 =============== */
+      const rngSign = (a, k, ge) => a > 0 ? `y ${ge ? '≥' : '>'} ${formatNumber(k)}` : a < 0 ? `y ${ge ? '≤' : '<'} ${formatNumber(k)}` : `y = ${formatNumber(k)}`;
+      const BASE = {
+        'x': {
+          f: x => x,
+          lab: s => s,
+          dom: () => 'ℝ',
+          rng: (a, h, k) => a ? 'ℝ' : `y = ${formatNumber(k)}`,
+          note: 'خط مستقيم. الشكل العام y = mx + b حيث m الميل و b نقطة قطع محور y.'
+        },
+        'x²': {
+          f: x => x * x,
+          lab: s => s + '²',
+          dom: () => 'ℝ',
+          rng: (a, h, k) => rngSign(a, k, 1),
+          note: 'قطع مكافئ. رأسه (h , k) ومتماثل حول المستقيم x = h. يفتح للأعلى إذا a > 0 وللأسفل إذا a < 0.'
+        },
+        'x³': {
+          f: x => x ** 3,
+          lab: s => s + '³',
+          dom: () => 'ℝ',
+          rng: (a, h, k) => a ? 'ℝ' : `y = ${formatNumber(k)}`,
+          note: 'دالة تكعيبية — متماثلة حول نقطة (h , k).'
+        },
+        '√x': {
+          f: x => x >= 0 ? Math.sqrt(x) : NaN,
+          lab: s => '√' + s,
+          dom: (a, h) => `x ≥ ${formatNumber(h)}`,
+          rng: (a, h, k) => rngSign(a, k, 1),
+          note: 'تبدأ من النقطة (h , k). ما نكدر ناخذ جذر عدد سالب، لهذا المجال محدود.'
+        },
+        '1/x': {
+          f: x => Math.abs(x) < 1e-9 ? NaN : 1 / x,
+          lab: s => '1/' + s,
+          dom: (a, h) => `x ≠ ${formatNumber(h)}`,
+          rng: (a, h, k) => a ? `y ≠ ${formatNumber(k)}` : `y = ${formatNumber(k)}`,
+          note: 'فرعين، تقترب من الخطين x = h و y = k (خطوط تقارب) ولا تلمسهما.'
+        },
+        '|x|': {
+          f: Math.abs,
+          lab: s => '|' + s.replace(/^\(|\)$/g, '') + '|',
+          dom: () => 'ℝ',
+          rng: (a, h, k) => rngSign(a, k, 1),
+          note: 'شكل V رأسه (h , k).'
+        },
+        'eˣ': {
+          f: Math.exp,
+          lab: s => 'e^' + s,
+          dom: () => 'ℝ',
+          rng: (a, h, k) => rngSign(a, k, 0),
+          note: 'نمو أسي، e ≈ 2.718. تقترب من الخط y = k ولا تلمسه.'
+        },
+        'x²+y²=9': {
+          rel: 1,
+          g: t => [3 * Math.cos(t), 3 * Math.sin(t)],
+          t: [0, 2 * Math.PI],
+          cnt: x => Math.abs(x) < 3 ? [Math.sqrt(9 - x * x), -Math.sqrt(9 - x * x)] : Math.abs(x) == 3 ? [0] : [],
+          note: 'دائرة نصف قطرها 3 — شغّل «اختبار الخط العمودي» وشوف: الخط يقطعها بنقطتين ⇒ مو دالة!'
+        },
+        'x=y²': {
+          rel: 1,
+          g: t => [t * t, t],
+          t: [-3, 3],
+          cnt: x => x > 0 ? [Math.sqrt(x), -Math.sqrt(x)] : x == 0 ? [0] : [],
+          note: 'قطع مكافئ مفتوح لليمين — مو دالة! لأن x = 4 تعطي y = 2 و y = −2.'
+        }
+      };
+      let cur = 'x²',
+        A = 1,
+        Hh = 0,
+        K = 0,
+        vlt = false,
+        prog = 1,
+        raf,
+        tx = null;
+      const PL = createPlot($('#pl'));
+      Object.keys(BASE).forEach(k => {
+        const b = el('button', 'chip' + (k == cur ? ' on' : ''), BASE[k].rel ? k : 'y = ' + k);
+        b.onclick = () => {
+          cur = k;
+          $$('#bchips .chip').forEach(c => c.classList.remove('on'));
+          b.classList.add('on');
+          soundEffects.pop();
+          $('#tsl').style.opacity = BASE[k].rel ? .35 : 1;
+          $$('#tsl input').forEach(i => i.disabled = !!BASE[k].rel);
+          if (BASE[k].rel && !vlt) $('#vlt').click();
+          animateGraph();
+        };
+        $('#bchips').appendChild(b);
+      });
+      const gF = x => A * BASE[cur].f(x - Hh) + K;
+
+      function equationText() {
+        const b = BASE[cur];
+        if (b.rel) return b.lab || cur;
+        const inner = Hh == 0 ? 'x' : `(x ${Hh > 0 ? '−' : '+'} ${Math.abs(Hh)})`;
+        let s;
+        if (cur == '1/x') s = `${A == 1 ? '1' : A == -1 ? '−1' : formatNumber(A)}/${inner}`;else {
+          s = b.lab(inner);
+          if (cur == 'x' && Hh != 0 && A == 1 && K == 0) s = inner.slice(1, -1);
+          s = (A == 1 ? '' : A == -1 ? '−' : A == 0 ? '0·' : formatNumber(A)) + s;
+        }
+        if (A == 0) s = '0';
+        return 'f(x) = ' + (s == '0' && K ? '' : s) + (K ? (s == '0' ? '' : K > 0 ? ' + ' : ' − ') + (s == '0' ? formatNumber(K) : Math.abs(K)) : '');
+      }
+
+      function animateGraph() {
+        cancelAnimationFrame(raf);
+        if (prefersReducedMotion) {
+          prog = 1;
+          drawGraph();
+          return;
+        }
+        prog = 0;
+        (function s() {
+          prog = Math.min(1, prog + .025);
+          drawGraph();
+          if (prog < 1) raf = requestAnimationFrame(s);
+        })();
+      }
+
+      function drawGraph() {
+        if (!PL.fit()) return;
+        PL.grid();
+        const b = BASE[cur],
+          ac = css('--a'),
+          bc = css('--b'),
+          dc = css('--d');
+        if (b.rel) {
+          const t1 = b.t[0] + (b.t[1] - b.t[0]) * prog;
+          PL.param(b.g, b.t[0], t1, dc, 3.5, true);
+        } else {
+          if (A != 1 || Hh || K) PL.curve(b.f, css('--mut'), 2, PL.win[0], PL.win[1], false, [6, 6]);
+          if (cur == '1/x') {
+            PL.vline(Hh, css('--c'));
+            PL.hline(K, css('--c'));
+          }
+          if (cur == 'eˣ') PL.hline(K, css('--c'));
+          PL.curve(gF, ac, 3.5, PL.win[0], PL.win[0] + (PL.win[1] - PL.win[0]) * prog, true);
+          if (prog >= 1) {
+            if (cur == 'x²' || cur == '|x|' || cur == '√x') PL.dot(Hh, K, css('--c'), 6);
+          }
+        }
+        $('#eq').textContent = b.rel ? b.lab || cur : equationText();
+        $('#av').textContent = formatNumber(A);
+        $('#hv').textContent = formatNumber(Hh);
+        $('#kv').textContent = formatNumber(K);
+        $('#dom').textContent = b.rel ? '—' : b.dom(A, Hh, K);
+        $('#rng').textContent = b.rel ? '—' : b.rng(A, Hh, K);
+        $('#pnote').innerHTML = isolateMathText(b.note);
+        const tag = $('#ptag');
+        tag.style.opacity = 0;
+        if (tx !== null && prog >= 1) {
+          if (vlt) {
+            const ys = b.rel ? b.cnt(tx) : isFinite(gF(tx)) ? [gF(tx)] : [];
+            PL.vline(tx, dc, []);
+            ys.forEach(y => PL.dot(tx, y, bc, 7));
+            tag.style.left = PL.X(tx) + 'px';
+            tag.style.top = '34px';
+            tag.textContent = `يقطع ${ys.length} ${ys.length > 1 ? '⇒ مو دالة ✘' : ys.length == 1 ? '⇒ ✔' : ''}`;
+            tag.style.background = ys.length > 1 ? dc : bc;
+            tag.style.opacity = 1;
+          } else if (!b.rel) {
+            const y = gF(tx);
+            if (isFinite(y) && y > PL.win[2] - 1 && y < PL.win[3] + 1) {
+              PL.dot(tx, y, bc, 7);
+              tag.style.left = PL.X(tx) + 'px';
+              tag.style.top = PL.Y(y) + 'px';
+              tag.style.background = bc;
+              tag.textContent = `(${formatNumber(tx)} , ${formatNumber(y)})`;
+              tag.style.opacity = 1;
+            }
+          }
+        }
+      }
+      const cv = $('#pl');
+      const mv = e => {
+        const r = cv.getBoundingClientRect();
+        tx = Math.round(PL.ix(e.clientX - r.left) * 10) / 10;
+        drawGraph();
+      };
+      cv.addEventListener('pointermove', mv);
+      cv.addEventListener('pointerdown', mv);
+      cv.addEventListener('pointerleave', () => {
+        tx = null;
+        drawGraph();
+      });
+      $('#sa').oninput = e => {
+        A = +e.target.value;
+        drawGraph();
+      };
+      $('#sh').oninput = e => {
+        Hh = +e.target.value;
+        drawGraph();
+      };
+      $('#sk').oninput = e => {
+        K = +e.target.value;
+        drawGraph();
+      };
+      $('#vlt').onclick = () => {
+        vlt = !vlt;
+        $('#vlt').classList.toggle('on', vlt);
+        $('#vlt').textContent = vlt ? '📏 الخط العمودي: شغّال' : '📏 اختبار الخط العمودي';
+        if (vlt && tx === null) tx = 1;
+        drawGraph();
+      };
+      $('#preset').onclick = () => {
+        A = 1;
+        Hh = 0;
+        K = 0;
+        $('#sa').value = 1;
+        $('#sh').value = 0;
+        $('#sk').value = 0;
+        animateGraph();
+      };
+      $('#redraw').onclick = animateGraph;
+      // match game
+      const MG = [
+        ['y = x² − 2', x => x * x - 2],
+        ['y = (x − 1)²', x => (x - 1) ** 2],
+        ['y = −x²', x => -x * x],
+        ['y = √(x + 2)', x => x >= -2 ? Math.sqrt(x + 2) : NaN],
+        ['y = 1/x', x => Math.abs(x) < 1e-9 ? NaN : 1 / x],
+        ['y = 2ˣ', x => 2 ** x],
+        ['y = |x| − 1', x => Math.abs(x) - 1],
+        ['y = x³', x => x ** 3],
+        ['y = 2x − 1', x => 2 * x - 1],
+        ['y = −x + 3', x => 3 - x],
+        ['y = (x + 2)² − 3', x => (x + 2) ** 2 - 3],
+        ['y = √x + 1', x => x >= 0 ? Math.sqrt(x) + 1 : NaN]
+      ];
+      const MGP = createPlot($('#mg'), [-4, 4]);
+      let mgc,
+        mgp = 1,
+        mgraf,
+        mgd = false;
+
+      function newGraphMatch() {
+        mgc = MG[rand(0, MG.length - 1)];
+        mgd = false;
+        $('#mgmsg').textContent = '';
+        const o = shuffle([mgc, ...shuffle(MG.filter(m => m !== mgc)).slice(0, 3)]);
+        $('#mgo').innerHTML = '';
+        o.forEach(m => {
+          const b = el('button', 'opt', `<span class="ltr">${m[0]}</span>`);
+          b.onclick = () => {
+            if (mgd) return;
+            mgd = true;
+            $$('#mgo .opt').forEach(x => x.disabled = true);
+            if (m === mgc) {
+              b.classList.add('ok');
+              $('#mgmsg').innerHTML = '<span style="color:var(--ok)">✔ عين صقر! 🦅</span>';
+              good(b, 8);
+            } else {
+              b.classList.add('no');
+              $$('#mgo .opt').find(x => x.textContent == mgc[0]).classList.add('ok');
+              $('#mgmsg').innerHTML = '<span style="color:var(--bad)">✘ الصح: ' + mgc[0] + '</span>';
+              bad();
+            }
+          };
+          $('#mgo').appendChild(b);
+        });
+        mgAnim();
+      }
+
+      function mgAnim() {
+        cancelAnimationFrame(mgraf);
+        mgp = prefersReducedMotion ? 1 : 0;
+        (function s() {
+          mgp = Math.min(1, mgp + .03);
+          mgDraw();
+          if (mgp < 1) mgraf = requestAnimationFrame(s);
+        })();
+      }
+
+      function mgDraw() {
+        if (!MGP.fit() || !mgc) return;
+        MGP.grid();
+        MGP.curve(mgc[1], css('--c'), 3.5, MGP.win[0], MGP.win[0] + (MGP.win[1] - MGP.win[0]) * mgp, true);
+      }
+      $('#mgn').onclick = newGraphMatch;
+      newGraphMatch();
+      redrawers.u4 = [animateGraph, mgAnim];
+
+      /* =============== U5 =============== */
+      const LAWS = [
+        ['aˣ · aʸ = aˣ⁺ʸ', 'نفس الأساس بالضرب ⇒ نجمع الأسس', ['2³ · 2⁴', '= 2³⁺⁴', '= 2⁷ = 128']],
+        ['aˣ / aʸ = aˣ⁻ʸ', 'نفس الأساس بالقسمة ⇒ نطرح الأسس', ['5⁷ / 5⁵', '= 5⁷⁻⁵', '= 5² = 25']],
+        ['(aˣ)ʸ = aˣʸ', 'قوة لقوة ⇒ نضرب الأسس', ['(3²)³', '= 3²ˣ³', '= 3⁶ = 729']],
+        ['(ab)ˣ = aˣ · bˣ', 'الأس يتوزع على الضرب', ['(2·5)³', '= 2³ · 5³', '= 8 · 125 = 1000']],
+        ['(a/b)ˣ = aˣ / bˣ', 'الأس يتوزع على القسمة', ['(5/2)³', '= 5³ / 2³', '= 125/8 = 15.625']],
+        ['a⁻ˣ = 1 / aˣ', 'الأس السالب ⇒ نقلب', ['2⁻³', '= 1 / 2³', '= 1/8']],
+        ['a⁰ = 1', 'أي عدد (≠0) أسّه صفر = 1', ['7⁰ = 1', '(−4)⁰ = 1', '(x²y)⁰ = 1']],
+        ['a^(p/q) = (ᵠ√a)ᵖ', 'الأس الكسري = جذر ثم قوة', ['8^(2/3)', '= (∛8)²', '= 2² = 4']],
+        ['aˣ = aʸ ⟺ x = y', 'نفس الأساس ⇒ نساوي الأسس', ['2ˣ = 32 = 2⁵', '⇒ x = 5', '✔']]
+      ];
+      $('#laws').innerHTML = LAWS.map((l, i) => `<button class="law"><span class="f">${l[0]}</span><span class="n">${l[1]}</span><div class="st">${l[2].map((s, j) => `<div style="animation-delay:${j * .35}s">${s}</div>`).join('')}</div></button>`).join('');
+      $$('.law').forEach(l => l.onclick = () => {
+        const o = l.classList.toggle('open');
+        soundEffects.pop();
+        if (o) {
+          const st = $('.st', l);
+          st.innerHTML = st.innerHTML;
+        }
+      });
+      const workedExamples = [
+        [
+          '(2³)² · 2⁻¹ / 2⁴',
+          [['(2³)² = 2⁶', 'ضرب الأسس'], ['2⁶ · 2⁻¹ = 2⁵', 'جمع الأسس'], ['2⁵ / 2⁴ = 2¹', 'طرح الأسس'], ['= 2', 'الجواب']]
+        ],
+        [
+          '(6x⁻³y²) / (12x⁻⁴y⁵)',
+          [
+            ['6/12 = 1/2', 'الأرقام'],
+            ['x⁻³ / x⁻⁴ = x⁻³⁺⁴ = x', 'طرح الأسس'],
+            ['y² / y⁵ = y⁻³ = 1/y³', 'الأس السالب'],
+            ['= x / (2y³)', 'الجواب']
+          ]
+        ],
+        [
+          '4^(x+1) = 8^(x−1)',
+          [
+            ['(2²)^(x+1) = (2³)^(x−1)', 'نوحّد الأساس'],
+            ['2^(2x+2) = 2^(3x−3)', 'ضرب الأسس'],
+            ['2x + 2 = 3x − 3', 'تساوي الأسس'],
+            ['x = 5', 'الجواب']
+          ]
+        ],
+        [
+          '27^(−2/3)',
+          [['= 1 / 27^(2/3)', 'الأس السالب'], ['27^(1/3) = ∛27 = 3', 'الجذر'], ['3² = 9', 'القوة'], ['= 1/9', 'الجواب']]
+        ],
+        [
+          '9^(x−1) = 27',
+          [
+            ['(3²)^(x−1) = 3³', 'نوحّد الأساس'],
+            ['3^(2x−2) = 3³', 'ضرب الأسس'],
+            ['2x − 2 = 3', 'تساوي الأسس'],
+            ['x = 5/2', 'الجواب']
+          ]
+        ]
+      ];
+      let exampleIndex = 0,
+        visibleStepCount = 0;
+      workedExamples.forEach((p, i) => {
+        const b = el('button', 'chip' + (i ? '' : ' on'), 'مثال ' + (i + 1));
+        b.onclick = () => {
+          exampleIndex = i;
+          visibleStepCount = 0;
+          $$('#spch .chip').forEach(c => c.classList.remove('on'));
+          b.classList.add('on');
+          renderWorkedExample();
+        };
+        $('#spch').appendChild(b);
+      });
+
+      function renderWorkedExample() {
+        const p = workedExamples[exampleIndex];
+        $('#spq').textContent = p[0];
+        $('#spst').innerHTML = p[1].slice(0, visibleStepCount).map((s, j) => `<div class="${j == p[1].length - 1 ? 'fin' : ''}">${s[0]}<small>${isolateMathText(s[1])}</small></div>`).join('');
+        $('#spnext').disabled = visibleStepCount >= p[1].length;
+        $('#spnext').style.opacity = visibleStepCount >= p[1].length ? .4 : 1;
+      }
+      $('#spnext').onclick = e => {
+        visibleStepCount++;
+        renderWorkedExample();
+        soundEffects.pop();
+        if (visibleStepCount == workedExamples[exampleIndex][1].length) {
+          burstAt(e.currentTarget, 30);
+          soundEffects.ok();
+        }
+      };
+      $('#sprst').onclick = () => {
+        visibleStepCount = 0;
+        renderWorkedExample();
+      };
+      renderWorkedExample();
+      const ROOT = ['', '', '√', '∛', '⁴√', '⁵√', '⁶√'];
+
+      function renderFractionalExponent() {
+        const b = +$('#rb').value,
+          p = +$('#rp').value,
+          q = +$('#rq').value;
+        $('#rpv').textContent = formatNumber(p);
+        $('#rqv').textContent = q;
+        const r = Math.round(b ** (1 / q) * 1e6) / 1e6,
+          ri = Number.isInteger(r);
+        let h = `<div>${b}^(${formatNumber(p)}/${q})</div>`;
+        if (p == 0) h += `<div class="fin">= ${b}⁰ = 1<small>الأس صفر</small></div>`;else {
+          h += `<div>= (${ROOT[q]}${b})^${formatNumber(p)}<small>جذر ثم قوة</small></div>`;
+          if (ri) {
+            h += `<div>= ${r}${superscript(p)}<small><bdi dir="ltr">${ROOT[q]}${b} = ${r}</bdi></small></div>`;
+            const v = r ** Math.abs(p);
+            h += `<div class="fin">= ${p < 0 ? '1/' + v : v}${p < 0 ? ` ≈ ${(1 / v).toFixed(4)}` : ''}<small>الجواب</small></div>`;
+          } else {
+            h += `<div class="fin">≈ ${(b ** (p / q)).toFixed(4)}<small><bdi dir="ltr">${ROOT[q]}${b}</bdi> مو عدد صحيح ⇒ نقرّب</small></div>`;
+          }
+        }
+        $('#rout').innerHTML = h;
+      }
+      ['#rb', '#rp', '#rq'].forEach(s => $(s).addEventListener('input', renderFractionalExponent));
+      renderFractionalExponent();
+      const EP = createPlot($('#ep'), [-1, 7]);
+
+      function drawExponentialGraph() {
+        if (!EP.fit()) return;
+        const a = +$('#ea').value;
+        $('#eav').textContent = a.toFixed(1);
+        EP.grid();
+        EP.curve(x => 2 ** x, css('--line'), 2, EP.win[0], EP.win[1], false, [5, 5]);
+        EP.curve(x => a ** x, css('--a'), 3.5, EP.win[0], EP.win[1], true);
+        EP.dot(0, 1, css('--b'), 7);
+        EP.dot(1, a, css('--c'), 6);
+        $('#enote').innerHTML = a > 1.001 ? `a = ${a.toFixed(1)} > 1 ⇒ <b>نمو أسي</b> 📈 — كلما x تكبر y تكبر بسرعة.` : a < .999 ? `0 < a = ${a.toFixed(1)} < 1 ⇒ <b>تناقص أسي</b> 📉 — تقترب من الصفر.` : 'a = 1 ⇒ خط أفقي y = 1 (مو أسية حقيقية).';
+        $('#enote').innerHTML += ' دائماً تمر بـ <b class="ltr">(0 , 1)</b> لأن a⁰ = 1، وما تلمس محور x أبداً.';
+      }
+      $('#ea').oninput = drawExponentialGraph;
+      redrawers.u5 = [drawExponentialGraph];
+
+      /* =============== U6 HW =============== */
+      const normalizeAnswer = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g, '').replace(/،/g, ',').replace(/[−–]/g, '-').replace(/\^3/g, '³').replace(/\^2/g, '²').replace(/[{}]/g, '').toLowerCase();
+      const homeworkProblems = [{
+        q: 'ارسم f(x) = x² عند x = −2, −1, 0, 1, 2 (املأ الجدول)',
+        tbl: 1,
+        st: [
+          ['(−2)² = 4 , (−1)² = 1 , 0² = 0', ''],
+          ['1² = 1 , 2² = 4', ''],
+          ['النقاط: (−2,4) (−1,1) (0,0) (1,1) (2,4)', ''],
+          ['قطع مكافئ يفتح للأعلى، الرأس (0,0)، متماثل لأن f(−x) = f(x)', '']
+        ]
+      }, {
+        q: 'بسّط: 3⁵ · 3⁻² / 3',
+        acc: ['9', '3²'],
+        st: [['3⁵ · 3⁻² = 3³', 'جمع الأسس'], ['3³ / 3¹ = 3²', 'طرح الأسس'], ['= 9', '']]
+      }, {
+        q: 'احسب (2.5)³ كحاصل ضرب قوى',
+        acc: ['15.625', '125/8'],
+        st: [['2.5 = 5/2', ''], ['(5/2)³ = 5³ / 2³', 'توزيع الأس'], ['= 125/8 = 15.625', '']]
+      }, {
+        q: 'احسب: 27^(2/3) , 27^(−2/3) , 27⁰ (اكتبهن بينهن فاصلة)',
+        acc: ['9,1/9,1'],
+        st: [['∛27 = 3', ''], ['27^(2/3) = 3² = 9', ''], ['27^(−2/3) = 1/9', 'الأس السالب'], ['27⁰ = 1', '']]
+      }, {
+        q: 'حل: 9^(x−1) = 27',
+        acc: ['5/2', '2.5', 'x=5/2', 'x=2.5'],
+        st: [['3^(2x−2) = 3³', 'نوحّد الأساس'], ['2x − 2 = 3', ''], ['x = 5/2', '']]
+      }, {
+        q: 'بسّط: (6x⁻³y²) / (12x⁻⁴y⁵)',
+        acc: ['x/(2y³)', 'x/2y³', 'x/(2*y³)', '0.5x/y³', 'x/(2y^3)'],
+        st: [['6/12 = 1/2', ''], ['x^(−3+4) = x', ''], ['y^(2−5) = y⁻³', ''], ['= x / (2y³)', '']]
+      }];
+      const homeworkPlots = [];
+      homeworkProblems.forEach((h, i) => {
+        const d = el('div', 'hwq', `<p>${i + 1}. <span class="ltr">${h.q}</span></p>`);
+        let body = '';
+        if (h.tbl) body = `<div class="tbl">${[-2, -1, 0, 1, 2].map(x => `<div>${formatNumber(x)}</div>`).join('')}${[-2, -1, 0, 1, 2].map(x => `<input type="text" inputmode="numeric" data-x="${x}" aria-label="f(${x})">`).join('')}</div><canvas class="plot sm" style="display:none;margin-top:8px"></canvas>`;else body = `<div class="row"><input type="text" placeholder="جوابك" style="flex:1;min-width:120px;max-width:260px"></div>`;
+        d.insertAdjacentHTML('beforeend', body + `<div class="row" style="margin-top:8px"><button class="btn" data-k>تحقق ✔</button><button class="btn ghost" data-s>الحل خطوة بخطوة 🪜</button></div><div class="steps"></div>`);
+        let n = 0;
+        const stp = $('.steps', d);
+        $('[data-s]', d).onclick = e => {
+          if (n < h.st.length) {
+            stp.insertAdjacentHTML('beforeend', `<div class="${n == h.st.length - 1 ? 'fin' : ''}">${h.st[n][0]}${h.st[n][1] ? `<small>${isolateMathText(h.st[n][1])}</small>` : ''}</div>`);
+            n++;
+            soundEffects.pop();
+          }
+          if (n >= h.st.length) e.currentTarget.textContent = '✔ اكتمل الحل';
+        };
+        const mark = (ok, b) => {
+          if (ok) {
+            if (!progressState.hw[i]) {
+              progressState.hw[i] = 1;
+              saveProgress();
+              good(b, 15);
+            } else {
+              soundEffects.ok();
+              burstAt(b);
+            }
+            updateUnitCompletion();
+          } else bad();
+        };
+        if (h.tbl) {
+          const cvx = $('canvas', d);
+          const P = createPlot(cvx, [-1, 5], [-3, 3]);
+          homeworkPlots.push(() => {
+            if (cvx.style.display != 'none' && P.fit()) {
+              P.grid();
+              let pr = prefersReducedMotion ? 1 : 0;
+              (function s() {
+                pr = Math.min(1, pr + .03);
+                P.grid();
+                P.curve(x => x * x, css('--a'), 3.5, -2.2, -2.2 + 4.4 * pr, true);
+                [-2, -1, 0, 1, 2].forEach((x, j) => {
+                  if (pr > j / 5) P.dot(x, x * x, css('--b'), 6);
+                });
+                if (pr < 1) requestAnimationFrame(s);
+              })();
+            }
+          });
+          $('[data-k]', d).onclick = e => {
+            let all = true;
+            $$('input', d).forEach(inp => {
+              const x = +inp.dataset.x,
+                ok = normalizeAnswer(inp.value) == String(x * x);
+              inp.className = ok ? 'ok' : 'no';
+              if (!ok) all = false;
+            });
+            if (all) {
+              cvx.style.display = 'block';
+              homeworkPlots[0]();
+            }
+            mark(all, e.currentTarget);
+          };
+        } else {
+          const inp = $('input', d);
+          const chk = e => {
+            const ok = h.acc.map(normalizeAnswer).includes(normalizeAnswer(inp.value));
+            inp.className = '';
+            void inp.offsetWidth;
+            inp.className = ok ? 'ok' : 'no';
+            mark(ok, $('[data-k]', d));
+          };
+          $('[data-k]', d).onclick = chk;
+          inp.onkeydown = k => {
+            if (k.key == 'Enter') chk();
+          };
+        }
+        $('#hw').appendChild(d);
+      });
+      redrawers.u6 = [() => homeworkPlots.forEach(f => f())];
+
+      /* =============== U7 CHALLENGE =============== */
+      const POOL = Object.values(questionBank).flat();
+
+      function makeChallengeOptions(ans, c) {
+        const s = new Set([String(ans)]);
+        c.forEach(x => {
+          if (s.size < 4 && x !== undefined) s.add(String(x));
+        });
+        let k = 1;
+        while (s.size < 4) {
+          s.add(String(+ans + k * (k % 2 ? 1 : -1)));
+          k++;
+        }
+        const o = shuffle([...s]);
+        return {
+          o: o.map(x => x.replace(/^-/, '−')),
+          a: o.indexOf(String(ans))
+        };
+      }
+
+      function generateChallengeQuestion() {
+        const t = rand(0, 5);
+        if (t == 0) {
+          const a = rand(2, 5),
+            b = rand(-6, 6) || 1,
+            x = rand(-3, 4),
+            y = a * x + b;
+          return {
+            q: `f(x) = ${a}x ${b < 0 ? '−' : '+'} ${Math.abs(b)} ⇒ f(${formatNumber(x)}) = ?`,
+            ...makeChallengeOptions(y, [a * x - b, y + a, a + x + b, y - 1])
+          };
+        }
+        if (t == 1) {
+          const B = rand(2, 5),
+            m = rand(-3, 6),
+            n = rand(-3, 5);
+          return {
+            q: `${B}${superscript(m)} · ${B}${superscript(n)} = ${B}^?`,
+            ...makeChallengeOptions(m + n, [m * n, m - n, m + n + 1])
+          };
+        }
+        if (t == 2) {
+          const B = rand(2, 7),
+            m = rand(2, 9),
+            n = rand(-3, 6);
+          return {
+            q: `${B}${superscript(m)} / ${B}${superscript(n)} = ${B}^?`,
+            ...makeChallengeOptions(m - n, [m + n, n - m, m * n])
+          };
+        }
+        if (t == 3) {
+          const B = rand(2, 5),
+            m = rand(-2, 4) || 2,
+            n = rand(2, 4);
+          return {
+            q: `(${B}${superscript(m)})${superscript(n)} = ${B}^?`,
+            ...makeChallengeOptions(m * n, [m + n, m * n + 1, m - n])
+          };
+        }
+        if (t == 4) {
+          const A = shuffle([1, 2, 3, 4, 5, 6]).slice(0, 3).sort(),
+            B = shuffle([2, 3, 4, 5, 6, 7]).slice(0, 3).sort(),
+            I = A.filter(x => B.includes(x));
+          const ans = I.length ? '{' + I.join(',') + '}' : 'Ø';
+          const c = ['{' + A.join(',') + '}', '{' + B.join(',') + '}', '{' + [...new Set([...A, ...B])].sort().join(',') + '}', 'Ø', '{' + A[0] + '}'];
+          const s = new Set([ans]);
+          c.forEach(x => s.size < 4 && s.add(x));
+          const o = shuffle([...s]);
+          return {
+            q: `{${A}} ∩ {${B}} = ?`,
+            o,
+            a: o.indexOf(ans)
+          };
+        }
+        const p = POOL[rand(0, POOL.length - 1)];
+        const idx = shuffle(p.o.map((_, i) => i));
+        return {
+          q: p.q,
+          o: idx.map(i => p.o[i]),
+          a: idx.indexOf(p.a)
+        };
+      }
+      let challengeState = {};
+
+      function showChallengeIntro() {
+        $('#chal').innerHTML = `<div class="trophy">🏆</div><h2 style="margin:4px 0">جاهز للتحدي؟</h2><p class="tip">60 ثانية · كل جواب صح = نقطة × المضاعف<br>3 صح ورا بعض ⇒ ×2 · 6 ورا بعض ⇒ ×3 · الغلط يصفّر السلسلة</p><p>أعلى نتيجة إلك: <b style="color:var(--b);font-size:1.3rem">${progressState.best}</b></p><button class="btn" id="chgo" style="font-size:1.2rem;padding:12px 30px">🚀 ابدأ</button>`;
+        $('#chgo').onclick = startChallenge;
+      }
+
+      function startChallenge() {
+        challengeState = {
+          sc: 0,
+          st: 0,
+          t: 60,
+          n: 0,
+          ok: 0
+        };
+        $('#chal').innerHTML = `<div class="row center" style="gap:24px"><div class="tring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" style="stroke:var(--line)"/><circle class="fg" id="tfg" cx="60" cy="60" r="52"/></svg><b id="tt">60</b></div><div><div class="tip">النقاط</div><div id="csc" style="font-size:2.4rem;font-weight:900;color:var(--b)">0</div><div id="cml"></div></div></div><div class="cq ltr" id="cq" style="display:block"></div><div class="opts" id="co"></div>`;
+        nextChallengeQuestion();
+        const t0 = Date.now();
+        challengeState.iv = setInterval(() => {
+          const left = Math.max(0, 60 - (Date.now() - t0) / 1000);
+          $('#tt').textContent = Math.ceil(left);
+          $('#tfg').style.strokeDashoffset = 327 * (1 - left / 60);
+          $('#tfg').style.stroke = left < 10 ? css('--d') : css('--b');
+          if (left < 10 && Math.ceil(left) != challengeState.lt) {
+            challengeState.lt = Math.ceil(left);
+            tone(1000, .04, 'sine', .03);
+          }
+          if (left <= 0) endChallenge();
+        }, 100);
+      }
+
+      function nextChallengeQuestion() {
+        const q = generateChallengeQuestion();
+        challengeState.q = q;
+        const cq = $('#cq');
+        cq.textContent = q.q;
+        cq.classList.remove('flash');
+        void cq.offsetWidth;
+        cq.classList.add('flash');
+        $('#co').innerHTML = '';
+        q.o.forEach((o, i) => {
+          const b = el('button', 'opt', `<span class="L">${'أبجد'[i]}</span><span class="ltr">${o}</span>`);
+          b.onclick = () => answerChallengeQuestion(i, b);
+          $('#co').appendChild(b);
+        });
+      }
+
+      function answerChallengeQuestion(i, b) {
+        if (challengeState.lock) return;
+        challengeState.lock = true;
+        challengeState.n++;
+        const ok = i == challengeState.q.a;
+        $$('#co .opt').forEach(x => x.disabled = true);
+        b.classList.add(ok ? 'ok' : 'no');
+        $$('#co .opt')[challengeState.q.a].classList.add('ok');
+        if (ok) {
+          challengeState.st++;
+          challengeState.ok++;
+          const m = challengeState.st >= 6 ? 3 : challengeState.st >= 3 ? 2 : 1;
+          challengeState.sc += m;
+          soundEffects.ok();
+          burstAt(b, 14);
+          $('#csc').textContent = challengeState.sc;
+          $('#cml').innerHTML = m > 1 ? `<span class="mult">×${m} 🔥</span>` : '';
+        } else {
+          challengeState.st = 0;
+          soundEffects.bad();
+          $('#cml').innerHTML = '';
+        }
+        setTimeout(() => {
+          challengeState.lock = false;
+          if (challengeState.iv) nextChallengeQuestion();
+        }, ok ? 450 : 1000);
+      }
+
+      function endChallenge() {
+        clearInterval(challengeState.iv);
+        challengeState.iv = null;
+        const rec = challengeState.sc > progressState.best;
+        if (rec) {
+          progressState.best = challengeState.sc;
+          saveProgress();
+        }
+        const xp = challengeState.ok * 2;
+        if (xp) addXP(xp);
+        updateProgressDisplay();
+        if (rec && challengeState.sc) {
+          soundEffects.lvl();
+          confetti(180);
+        }
+        const stars = challengeState.sc >= 20 ? '⭐⭐⭐' : challengeState.sc >= 10 ? '⭐⭐' : challengeState.sc >= 4 ? '⭐' : '';
+        $('#chal').innerHTML = `<div class="trophy">${rec && challengeState.sc ? '🥇' : '⏰'}</div><h2 style="margin:4px 0">${rec && challengeState.sc ? 'رقم قياسي جديد!' : 'خلص الوقت!'}</h2><div style="font-size:3rem;font-weight:900;color:var(--b)">${challengeState.sc}</div><div style="font-size:1.8rem">${stars}</div><p class="tip">جاوبت ${challengeState.ok} صح من ${challengeState.n} · أعلى نتيجة: ${progressState.best}</p><button class="btn" id="chgo" style="font-size:1.1rem;padding:10px 26px">🔁 مرة ثانية</button>`;
+        $('#chgo').onclick = startChallenge;
+      }
+      showChallengeIntro();
+
+      /* ---------- init ---------- */
+      updateProgressDisplay();
+      const h0 = (location.hash || '').slice(1);
+      showUnit(UNITS.some(u => u[0] == h0) ? h0 : 'u1');
+      let fresh = false;
+      try {
+        fresh = !localStorage.getItem('c1pro');
+      } catch (e) {}
+      if (fresh) setTimeout(() => toast('👋 أهلاً! جاوب واجمع XP حتى ترفع مستواك', 2600), 900);
+    </script>
+  </body>
+</html>
