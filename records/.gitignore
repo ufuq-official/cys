@@ -1,0 +1,6 @@
+*.db*
+*.sqlite*
+data/
+.env*
+__pycache__/
+inventory*.json
