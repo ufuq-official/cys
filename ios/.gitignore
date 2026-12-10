@@ -1,0 +1,12 @@
+*.db
+*.sqlite*
+*.db3
+*-wal
+*-shm
+*.p12
+*.mobileprovision
+.DS_Store
+dist/
+build/
+DerivedData/
+xcuserdata/

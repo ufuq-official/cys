@@ -1,0 +1,23 @@
+name: Marsad iPhone
+on:
+  push:
+    branches: [marsad-ios]
+    paths: ['ios/**', '.github/workflows/marsad-ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify the iPhone package
+        run: bash ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Marsad-iPhone-unsigned
+          path: ios/dist/Marsad-unsigned.ipa
+          if-no-files-found: error
