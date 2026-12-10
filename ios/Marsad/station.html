@@ -4,7 +4,7 @@
 </style>
 <main><div class="top"><b class="signal">محلي • بدون اتصال</b><span dir="ltr">MARSAD / MOBILE</span></div>
 <header><div><h1>مرصد</h1><p>مستعرض السجلات على جهازك</p></div><div id="dial"><b id="percent">0%</b></div></header>
-<section class="card"><div class="between"><label for="files">قاعدة البحث</label><button class="tools" id="importer">استيراد ملف</button></div><select id="files"></select><label for="mode">طريقة البحث</label><select id="mode"><option value="name">بالاسم</option><option value="phone">برقم الهاتف</option></select><form id="form"><label for="query" id="labelQ">الاسم أو جزء منه</label><input id="query" required maxlength="160" autocomplete="off" placeholder="جرّب «عبد الله» في المثال التدريبي"><div class="line"><button id="search" class="primary">بدء البحث</button><button id="cancel" type="button" hidden>إلغاء</button></div></form>
+<section class="card"><div class="between"><label for="files">المحافظة أو المصدر</label><button class="tools" id="importer">استيراد ملف</button></div><select id="files"></select><label for="mode">طريقة البحث</label><select id="mode"><option value="name">بالاسم</option><option value="phone">برقم الهاتف</option></select><form id="form"><label for="query" id="labelQ">الاسم أو جزء منه</label><input id="query" required maxlength="160" autocomplete="off" placeholder="جرّب «عبد الله» في المثال التدريبي"><div class="line"><button id="search" class="primary">بدء البحث</button><button id="cancel" type="button" hidden>إلغاء</button></div></form>
 <div class="meter" aria-hidden="true"><i id="bar"></i></div><div id="status" role="status">تحضير القواعد…</div></section>
 <div class="between"><h2>نتائج البحث</h2><small id="summary"></small></div><div id="results"></div><nav id="nav" hidden><button id="prev">السابقة</button><small id="page"></small><button id="next">التالية</button></nav>
 <details id="guide"><summary>عن ملفات البحث</summary><p>الملف التدريبي يحتوي ثلاثة سجلات خيالية. لاستعمال بياناتك اختر ملف SQLite مستقل ومفكوك الضغط من «الملفات». يحتفظ التطبيق بنسخة محلية لا تُرفع إلى GitHub. احذف التطبيق لإزالة نسخه المستوردة.</p><p>يعرض بحث الأسرة السجلات التي تتطابق في رقم الأسرة والمركز داخل القاعدة المفتوحة. رقم الهاتف يظهر عندما يكون مدوّناً في السجل.</p></details></main>
@@ -18,22 +18,26 @@ function progress(v){$('percent').textContent=v+'%';$('bar').style.width=v+'%'}
 function clear(){rows=[];total=0;start=0;$('summary').textContent='';$('nav').hidden=true;$('results').replaceChildren()}
 function node(type,text){const e=document.createElement(type);e.textContent=text;return e}
 function val(k,v){if(k==='p_birth'&&/^\d{4}00(?:\.0)?$/.test(v))return v.slice(0,4);if(k==='p_isudt'&&/[\u0000-\u001f\u007f-\u009f]/.test(v))return 'ترميز تاريخ قديم';return v.replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim()}
+const regions={alanbar:'الأنبار',babylon:'بابل',balad:'بلد',basrah:'البصرة',dhiqar:'ذي قار',duhok:'دهوك',erbil:'أربيل',karbalaa:'كربلاء',kirkuk:'كركوك',mesan:'ميسان',muthana:'المثنى',najaf:'النجف',qadisiya:'القادسية',salahaldeen:'صلاح الدين',sulaymaniyah:'السليمانية',wasit:'واسط',halabja:'حلبجة',baghdad:'بغداد',nineveh:'نينوى',diyala:'ديالى'};
+function sourceTitle(x){let n=x.replace(/\.(db3?|sqlite3?)$/i,'');return regions[n.toLowerCase()]||n}
+function birth(v){let m=/^(\d{4})(\d{2})(?:\.0)?$/.exec(v||'');if(m&&Number(m[2])<=12)return m[1]+(m[2]==='00'?'':'-'+m[2]);return v&&v!=='0'?v:'غير محددة'}
+let familyView=false;
 function render(){
  const frag=document.createDocumentFragment();rows.forEach((r,i)=>{
-  const d=node('details',''),name=[r.p_first,r.p_father,r.p_grand].filter(Boolean).join(' ')||r.full_name||r.name||'سجل';d.append(node('summary',val('',name)));const dl=node('dl','');
+  const d=node('details',''),name=[r.p_first,r.p_father,r.p_grand].filter(Boolean).join(' ')||r.full_name||r.name||'سجل';d.append(node('summary',val('',name)+'  ·  مواليد '+birth(r.p_birth)));if(familyView)d.open=true;const dl=node('dl','');
   Object.entries(r).forEach(([k,v])=>{if(v==='')return;const line=node('div','');line.append(node('dt',labels[k]||k),node('dd',val(k,v)));dl.append(line)});d.append(dl);
-  if(r.fam_no && r.rc_no){const btn=node('button','عرض الأسرة');btn.onclick=()=>{if(!busy)send('search',{mode:'family',index:i})};d.append(btn)}frag.append(d);
+  if(!familyView){if(r.fam_no && r.rc_no){const btn=node('button','بحث شامل');btn.onclick=()=>{if(!busy){familyView=true;send('search',{mode:'family',index:i})}};d.append(btn)}else d.append(node('small','يتعذّر ربط الأسرة لغياب رقم الأسرة أو المركز.'))}frag.append(d);
  });$('results').replaceChildren(frag);$('summary').textContent=total.toLocaleString('ar')+' سجل';$('nav').hidden=total<=50;$('prev').disabled=start===0;$('next').disabled=start+50>=total;$('page').textContent=(start/50+1)+' / '+Math.ceil(total/50);
 }
 window.receive=(event,data)=>{
- if(event==='files'){const last=$('files').value;$('files').replaceChildren(...data.list.map(x=>new Option(x,x)));if(data.selected||data.list.includes(last))$('files').value=data.selected||last;clear();progress(0);lock(false);$('status').textContent='اختر القاعدة واكتب قيمة البحث.';}
+ if(event==='files'){const last=$('files').value;$('files').replaceChildren(...data.list.map(x=>new Option(sourceTitle(x),x)));if(data.selected||data.list.includes(last))$('files').value=data.selected||last;clear();progress(0);lock(false);$('status').textContent='اختر القاعدة واكتب قيمة البحث.';}
  if(event==='importing'){lock(true);$('status').textContent='جارٍ نسخ الملف إلى الجهاز…';}
  if(event==='start'){clear();progress(0);lock(true,true);$('status').textContent='جارٍ فحص القاعدة…';}
  if(event==='progress')progress(data);
- if(event==='result'){progress(100);rows=data.rows;total=data.total;start=data.offset;render();lock(false);$('status').textContent=total?'اكتمل البحث. اضغط على الاسم لعرض التفاصيل.':'ماكو تطابق. جرّب الاسم الأول وتأكد من القاعدة.';}
+ if(event==='result'){progress(100);rows=data.rows;total=data.total;start=data.offset;render();lock(false);$('status').textContent=total?(familyView?'نتيجة البحث الشامل داخل المصدر المختار.':'اختر الاسم حسب المواليد، ثم اضغط بحث شامل.'):'ماكو تطابق. جرّب الاسم الأول وتأكد من القاعدة.';}
  if(event==='error'||event==='cancelled'){clear();progress(0);lock(false);$('status').textContent=event==='error'?data:'تم إلغاء البحث.';}
 };
-$('form').onsubmit=e=>{e.preventDefault();if(!busy&&$('query').value.trim())send('search',{q:$('query').value.trim(),mode:$('mode').value})};$('cancel').onclick=()=>send('cancel');$('importer').onclick=()=>send('import');$('prev').onclick=()=>send('page',{offset:start-50});$('next').onclick=()=>send('page',{offset:start+50});
+$('form').onsubmit=e=>{e.preventDefault();if(!busy&&$('query').value.trim()){familyView=false;send('search',{q:$('query').value.trim(),mode:$('mode').value})}};$('cancel').onclick=()=>send('cancel');$('importer').onclick=()=>send('import');$('prev').onclick=()=>send('page',{offset:start-50});$('next').onclick=()=>send('page',{offset:start+50});
 $('files').onchange=()=>{send('change');clear();progress(0);$('status').textContent='جاهز للبحث في الملف المختار.'};
 $('mode').onchange=()=>{const phone=$('mode').value==='phone';$('query').inputMode=phone?'tel':'text';$('labelQ').textContent=phone?'رقم الهاتف':'الاسم أو جزء منه';$('query').placeholder=phone?'اكتب الرقم كاملاً':'جرّب «عبد الله»';$('query').value='';$('files').onchange()};send('ready');
 </script></html>
